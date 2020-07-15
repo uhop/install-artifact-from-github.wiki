@@ -25,7 +25,7 @@ That's why I arrogantly decided that I can do better.
 * It uses [GitHub releases](https://docs.github.com/en/github/administering-a-repository/releasing-projects-on-github) to save and serve files.
   * It is **free** (at least now).
   * It uses a geographically distributed CDN.
-  * It is easy to mirror a release (it is just files!) and mirror it locally.
+  * It is easy to mirror a release (it is just files!) and serve it locally.
 * Unobtrusive security is implemented by [GitHub Actions](https://github.com/features/actions).
   * `save-to-github` is automatically supplied with a secure token, so no need to mess with any settings. It just works.
   * For public repositories, actions are **free** (as of now). For private ones, the free tier includes 2,000 free minutes per month, which is enough for many projects.
