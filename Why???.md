@@ -60,7 +60,11 @@ With this project, I have a GitHub action for creating a release, which runs on 
 
 What if something bad happens? A network is down, you generated a wrong unusable artifact, which is linked against wrong libraries?
 
-No problem. We can afford a false positive. The downloaded artifact is checked, and if it doesn't work properly, it is discarded, and a new one is built locally from sources.
+What if my platform is a relatively exotic one? What if you don't have an artifact for my specific platform, architecture, new Node ABI?
+
+No problem. We can afford a false positive.
+
+The downloaded artifact is checked, and if it doesn't work properly, it is discarded, and a new one is built locally from sources.
 
 So in the worse case, we have 1-2 extra HTTP requests downloading an artifact, unpacking, and checking. Usually, it is much faster than building.
 
