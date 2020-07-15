@@ -30,7 +30,7 @@ That's why I arrogantly decided that I can do better.
   * `save-to-github` is automatically supplied with a secure token, so no need to mess with any settings. It just works.
   * For public repositories, actions are **free** (as of now). For private ones, the free tier includes 2,000 free minutes per month, which is enough for many projects.
 * Nowadays, when [brotli compression](https://en.wikipedia.org/wiki/Brotli) is wildly supported and comes included with Node (since version 10) we can use it to reduce sizes of stored artifacts.
-  * It irks me that almost nobody does it! Smaller size &rArr; faster downloads! It is especially important for popular packages.
+  * It irks me that almost nobody does it! **Smaller size &rArr; faster downloads!** It is especially important for popular packages.
   * `save-to-github` uploads two versions of an artifact: `br` and `gz`. Both using the best compression parameters.
   * If an underlying Node does not support `brotli`, it is skipped.
     * `install-from-cache` skips its download.
