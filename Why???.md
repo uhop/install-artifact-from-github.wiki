@@ -3,7 +3,7 @@
 There are bazillions helpers, which help to precompile artifacts and use them later on the user's computer. Unfortunately, they didn't fit my needs:
 
 * Frequently they are huge projects with a lot of dependencies that take care of many things automatically.
- * I want to avoid the dependency hell.
+  * I want to avoid the dependency hell.
 * Usually, they require to set up some file hosting with secure uploads and downloads.
   * This is an extra dependency, which I should maintain and pay for.
 * I want to be sure that my users are secure.
