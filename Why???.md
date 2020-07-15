@@ -1,5 +1,3 @@
-# Why???
-
 There are bazillions helpers, which help to precompile artifacts and use them later on the user's computer. Unfortunately, they didn't fit my needs:
 
 * Frequently they are huge projects with a lot of dependencies that take care of many things automatically.
