@@ -18,7 +18,7 @@
 # About
 
 This is a no-dependency micro helper for developers of binary addons for Node.
-It is companion project is [save-artifact-to-github](https://www.npmjs.com/package/save-artifact-to-github).
+It is a companion project for [save-artifact-to-github](https://www.npmjs.com/package/save-artifact-to-github).
 These two projects are integrated with [GitHub](https://github.com/) facilities and solve two problems:
 
 * `save-artifact-to-github` saves a binary artifact according to the platform, architecture, and Node ABI.
