@@ -20,11 +20,11 @@
 This is a no-dependency micro helper for developers of binary addons for Node. It is integrated with [GitHub](https://github.com/) facilities and solves two problems:
 
 * [save-to-github-cache](./Saving) saves a binary artifact to a Github release according to the platform, architecture, and Node ABI.
-* [install-from-cache]() retrieves a previously saved artifact, tests if it works properly, and rebuilds a project from sources in the case of failure.
+* [install-from-cache](./Installing) retrieves a previously saved artifact, tests if it works properly, and rebuilds a project from sources in the case of failure.
 
 In general, it can save your users from a long recompilation and, in some cases, even save them from installing build tools.
 By using GitHub facilities ([Releases](https://docs.github.com/en/github/administering-a-repository/about-releases)
 and [Actions](https://github.com/features/actions)) the whole process of publishing and subsequent installations are secure,
 transparent, painless, inexpensive, or even free for public repositories.
 
-The motivation for this project can be found in [Why???](./Why%3F%3F%3F).
+The motivation for this project can be found in [Why???](./Why%3F%3F%3F)
