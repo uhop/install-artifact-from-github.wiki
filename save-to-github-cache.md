@@ -1,4 +1,4 @@
-This utility saves a binary artifact to a Github release according to the platform, architecture, and Node ABI.
+`save-to-github-cache` saves a binary artifact to a Github release according to the platform, architecture, and Node ABI.
 
 # How to use
 
