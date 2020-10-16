@@ -1,5 +1,7 @@
 `save-to-github-cache` saves a binary artifact to a Github release according to the platform, architecture, and Node ABI.
 
+*Note: this utility was moved from its own project and renamed from `save-to-github` to `save-to-github-cache` to avoid a name clash.*
+
 # How to use
 
 In your `package.json` (pseudo-code with comments):
