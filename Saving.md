@@ -109,6 +109,8 @@ it is meant to be run using a GitHub action. It relies on
 [GitHub action's environment variables](https://docs.github.com/en/actions/configuring-and-managing-workflows/using-environment-variables)
 for security and information on a repository and a tag.
 
+It is very likely that our package uses [install-from-cache](./Installing) too. In this case, it makes sense to set `DEVELOPMENT_SKIP_GETTING_ASSET` to a non-empty value. This way during the build we are forcing an artifact to be built anew.
+
 # Command-line parameters
 
 * `--artifact path` &mdash; points to a location of the artifact. It is a required parameter.
