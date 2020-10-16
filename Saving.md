@@ -14,7 +14,7 @@ In your `package.json` (pseudo-code with comments):
     // your scripts go here
     // ...
 
-    // creates an artifact
+    // saves an artifact
     "save-to-github": "save-to-github-cache --artifact build/Release/ABC.node",
   }
 }
