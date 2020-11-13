@@ -57,14 +57,14 @@ This script is meant to be run using `npm run`. It relies on
 
 # Command-line parameters
 
-* `--artifact path` &mdash; points to a location of the downloaded artifact. It is a required parameter.
+* `--artifact path` &mdash; points to the location of the downloaded artifact. It is a required parameter.
 * `--prefix prefix` &mdash; provides a prefix for the generated artifact name. Default: `''`.
 * `--suffix suffix` &mdash; provides a suffix for the generated artifact name. Default: `''`.
 * `--host host` &mdash; provides a prefix for the download host. It should not end with `/`.
   Example: `--host https://sample.com/repo`.
   * If specified and non-empty, its value sets the host with an optional path prefix.
   * The default: `https://github.com`.
-* `--host-var ENVVAR` &mdash; provides a name of an environment variable, which value will specify the download host.
+* `--host-var ENVVAR` &mdash; provides the name of an environment variable, which value will specify the download host.
   Example: `--host-var RE2_DOWNLOAD_MIRROR`.
   * Used only if `--host` is not specified.
   * If it is not specified, `DOWNLOAD_HOST` name is assumed.
@@ -100,3 +100,11 @@ The realistic complex example can be found in [uhop/node-re2](https://github.com
 
 * [package.json](https://github.com/uhop/node-re2/blob/master/package.json) sets it up.
 * [builds.yaml](https://github.com/uhop/node-re2/blob/master/.github/workflows/build.yml) implements a complex workflow.
+
+# Notes
+
+## NPM 7
+
+*Update on 11/12/2020:* `npm 7` has changed completely what data it exposes through environment variables. Instead, it provides a path to `package.json`. Arguably it is a less messy alternative. Support for `npm 7` is implemented starting with version 1.15.9. Previous versions fail gracefully and build locally.
+
+Unfortunately, it introduced an error: `npm ci` does not build a binary extension. If you encountered this problem, please use `npm i` instead. The bug is filed with NPM: https://github.com/npm/cli/issues/2169
