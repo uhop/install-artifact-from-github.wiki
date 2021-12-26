@@ -107,4 +107,4 @@ The realistic complex example can be found in [uhop/node-re2](https://github.com
 
 *Update on 11/12/2020:* `npm 7` has changed completely what data it exposes through environment variables. Instead, it provides a path to `package.json`. Arguably it is a less messy alternative. Support for `npm 7` is implemented starting with version 1.15.9. Previous versions fail gracefully and build locally.
 
-Unfortunately, it introduced an error: `npm ci` does not build a binary extension. If you encountered this problem, please use `npm i` instead. The bug is filed with NPM: https://github.com/npm/cli/issues/2169
+Unfortunately, it introduced an error: `npm ci` does not build a binary extension. If you encountered this problem, please use `npm i` instead. The bug was filed with NPM: https://github.com/npm/cli/issues/2169
