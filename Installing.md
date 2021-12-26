@@ -51,6 +51,8 @@ When a project, which uses `install-artifact-from-github`, is being installed, i
   Otherwise, the output is suppressed to avoid scaring unsuspecting users with possible errors.
   It is useful for development and testing.
 * `DOWNLOAD_HOST` &mdash; if set, its value is used instead of `https://github.com`.
+* *(Since 1.3.0)* `DOWNLOAD_SKIP_PATH` &mdash; if set to a non-empty value, it allows to skip a project-specific part of path. See below for more details.
+* *(Since 1.3.0)* `DOWNLOAD_SKIP_VER` &mdash; if set to a non-empty value, it allows to skip a version-specific part of path. See below for more details.
 
 This script is meant to be run using `npm run`. It relies on
 [npm environment variables](https://docs.npmjs.com/misc/config#environment-variables) to learn about the project.
@@ -69,6 +71,22 @@ This script is meant to be run using `npm run`. It relies on
   * Used only if `--host` is not specified.
   * If it is not specified, `DOWNLOAD_HOST` name is assumed.
   * If the specified environment variable is empty, `https://github.com` will be used.
+* `--skip-path` &mdash; if present, allows skipping a project-specific part of the path.
+  * If present, a project-specific part of the path. See below for more details.
+  * The default: don't skip.
+* `--skip-path-var ENVVAR` &mdash; provides the name of an environment variable, which value will specify if a project-specific part of the path should be skipped.
+  Example: `--skip-path-var RE2_SKIP_PATH`.
+  * Used only if `--skip-path` is not specified.
+  * If it is not specified, `DOWNLOAD_SKIP_PATH` name is assumed.
+  * If the specified environment variable is non-empty, a project-specific part of the path should be skipped.
+* `--skip-ver` &mdash; if present, allows skipping a version-specific part of the path.
+  * If present, a version-specific part of the path. See below for more details.
+  * The default: don't skip.
+* `--skip-ver-var ENVVAR` &mdash; provides the name of an environment variable, which value will specify if a version-specific part of the path should be skipped.
+  Example: `--skip-ver-var RE2_SKIP_VER`.
+  * Used only if `--skip-ver` is not specified.
+  * If it is not specified, `DOWNLOAD_SKIP_VER` name is assumed.
+  * If the specified environment variable is non-empty, a version-specific part of the path should be skipped.
 
 Ultimately, the downloadable file name has the following format:
 
@@ -93,6 +111,22 @@ Where:
 * `compression` can be `br` or `gz`.
 
 Example with default values: `https://github.com/uhop/node-re2/releases/download/1.15.2/linux-x64-83.br`.
+
+If `--skip-path` is specified or `--skip-path-var` environment variable values is non-empty the following part of the path will be skipped:
+
+```js
+`/${user}/${repo}/releases/download`
+```
+
+If `--skip-ver` is specified or `--skip-ver-var` environment variable values is non-empty the following part of the path will be skipped:
+
+```js
+`/${tag}`
+```
+
+Both those variables are used mostly to organize local mirrors.
+
+The former example with `DOWNLOAD_HOST=https://local.mirror`, `DOWNLOAD_SKIP_PATH=1`, `DOWNLOAD_SKIP_VER=1`: `https://local.mirror/linux-x64-83.br`.
 
 # Example
 
