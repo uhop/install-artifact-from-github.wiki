@@ -1,8 +1,6 @@
 # Dashboard
 
-[![NPM version][npm-img]][npm-url]
-
-[![Known Vulnerabilities][snyk-img]][snyk-url]
+[![NPM version][npm-img]][npm-url] [![Known Vulnerabilities][snyk-img]][snyk-url]
 
 [npm-img]:      https://img.shields.io/npm/v/install-artifact-from-github.svg
 [npm-url]:      https://npmjs.org/package/install-artifact-from-github
