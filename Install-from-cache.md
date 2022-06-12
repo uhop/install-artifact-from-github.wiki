@@ -154,11 +154,21 @@ The realistic complex example can be found in [uhop/node-re2](https://github.com
 
 # Notes
 
+## What builds are available?
+
+It can be checked on GitHub using a URL like this:
+
+```
+https://github.com/uhop/node-re2/releases/tag/TAG
+```
+
+Where `TAG` is a version name. Example: https://github.com/uhop/node-re2/releases/tag/1.17.6
+
 ## NPM 7
 
 *Update on 11/12/2020:* `npm 7` has changed completely what data it exposes through environment variables. Instead, it provides a path to `package.json`. Arguably it is a less messy alternative. Support for `npm 7` is implemented starting with version 1.15.9. Previous versions fail gracefully and build locally.
 
-### Fixed in NPM
+### Fixed in NPM 7
 
 These notes are kept here for posterity:
 
