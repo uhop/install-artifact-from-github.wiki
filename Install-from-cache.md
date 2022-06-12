@@ -141,7 +141,7 @@ npm install re2 --platform=linux
 The full list of such parameters:
 
 * *Since 1.3.1*: Parameters used to specify platform-specific values for cross-platform builds to specify manually what pre-compiled binary to fetch:
-  * `--platform=XXX` &mdash; platform value such as `darwin`, `windows`, `linux`, `linux-musl`. The default is the current platform based on [process.platform](https://nodejs.org/api/process.html#processplatform).
+  * `--platform=XXX` &mdash; platform value such as `darwin`, `win32`, `linux`, `linux-musl`. The default is the current platform based on [process.platform](https://nodejs.org/api/process.html#processplatform).
   * `--platform-arch=XXX` &mdash; platform CPU architecture such as `x64`. The default is the current CPU architecture based on [process.arch](https://nodejs.org/api/process.html#processarch).
   * `--platform-abi=XXX` &mdash; platform ABI version such as `108`. The default is the ABI of the currently running Node based on [process.versions.modules](https://nodejs.org/api/process.html#processversions).
 
