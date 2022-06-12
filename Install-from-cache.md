@@ -101,14 +101,16 @@ Where:
 * `repo` is a repository name. It is deduced from `package.json`.
 * `tag` is a tag that triggered the build. It is deduced from `package.json`.
 * `prefix` is a user-supplied value (see above).
-* `platform` is [process.platform](https://nodejs.org/api/process.html#process_process_platform).
+* `platform` is based on [process.platform](https://nodejs.org/api/process.html#process_process_platform).
   * Because Linux has different implementations of the C standard library, a special case is made for
     [musl](https://musl.libc.org/) used by distributions like [Alpine](https://alpinelinux.org/).
     Such platforms have a code `linux-musl`.
-* `arch` is [process.arch](https://nodejs.org/api/process.html#process_process_arch).
-* `abi` is [process.versions.modules](https://nodejs.org/api/process.html#process_process_versions).
+* `arch` is based on [process.arch](https://nodejs.org/api/process.html#process_process_arch).
+* `abi` is based on [process.versions.modules](https://nodejs.org/api/process.html#process_process_versions).
 * `suffix` is a user-supplied value (see above).
 * `compression` can be `br` or `gz`.
+
+*Since 1.3.1*: `platform`, `arch` and `abi` can be manually overridden for cross-platform builds. It allows specifying a different pre-compiled module to be fetched. In this case, no build verification is done. See "Recognized NPM parameters" below to learn how to override platform-specific parameters.
 
 Example with default values: `https://github.com/uhop/node-re2/releases/download/1.15.2/linux-x64-83.br`.
 
@@ -128,6 +130,21 @@ Both those variables are used mostly to organize local mirrors.
 
 The former example with `DOWNLOAD_HOST=https://local.mirror`, `DOWNLOAD_SKIP_PATH=1`, `DOWNLOAD_SKIP_VER=1`: `https://local.mirror/linux-x64-83.br`.
 
+## Recognized NPM parameters
+
+Some parameters can be specified when using NPM like this:
+
+```
+npm install re2 --platform=linux
+```
+
+The full list of such parameters:
+
+* *Since 1.3.1*: Parameters used to specify platform-specific values for cross-platform builds to specify manually what pre-compiled binary to fetch:
+  * `--platform=XXX` &mdash; platform value such as `darwin`, `windows`, `linux`, `linux-musl`. The default is the current platform based on [process.platform](https://nodejs.org/api/process.html#processplatform).
+  * `--platform-arch=XXX` &mdash; platform CPU architecture such as `x64`. The default is the current CPU architecture based on [process.arch](https://nodejs.org/api/process.html#processarch).
+  * `--platform-abi=XXX` &mdash; platform ABI version such as `108`. The default is the ABI of the currently running Node based on [process.versions.modules](https://nodejs.org/api/process.html#processversions).
+
 # Example
 
 The realistic complex example can be found in [uhop/node-re2](https://github.com/uhop/node-re2):
@@ -141,4 +158,8 @@ The realistic complex example can be found in [uhop/node-re2](https://github.com
 
 *Update on 11/12/2020:* `npm 7` has changed completely what data it exposes through environment variables. Instead, it provides a path to `package.json`. Arguably it is a less messy alternative. Support for `npm 7` is implemented starting with version 1.15.9. Previous versions fail gracefully and build locally.
 
-Unfortunately, it introduced an error: `npm ci` does not build a binary extension. If you encountered this problem, please use `npm i` instead. The bug was filed with NPM: https://github.com/npm/cli/issues/2169
+### Fixed in NPM
+
+These notes are kept here for posterity:
+
+* Unfortunately, NPM 7 introduced an error: `npm ci` does not build a binary extension. If you encountered this problem, please use `npm i` instead. The bug was filed with NPM: https://github.com/npm/cli/issues/2169
