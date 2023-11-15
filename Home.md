@@ -22,3 +22,7 @@ and [Actions](https://github.com/features/actions)) the whole process of publish
 transparent, painless, inexpensive, or even free for public repositories.
 
 The motivation for this project can be found in [Why???](./Why%3F%3F%3F)
+
+# Supported Node versions
+
+Generally, we support all current Node versions that are not EOL. At the time of writing (11/14/2023) these are versions 18, 20, and 21.
