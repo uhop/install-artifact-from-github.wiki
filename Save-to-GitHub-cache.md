@@ -116,11 +116,14 @@ It is very likely that our package uses [install-from-cache](./Install-from-cach
 * `--artifact path` &mdash; points to a location of the artifact. It is a required parameter.
 * `--prefix prefix` &mdash; provides a prefix for the generated artifact name. Default: `''`.
 * `--suffix suffix` &mdash; provides a suffix for the generated artifact name. Default: `''`.
+* `--format format` &mdash; (*since 1.4.0*) provides a list of compression formats used to save an artifact.
+  It can be a comma-separated string of `br` for `brotli`, `gz` for `gzip`, and/or `none` for no compression.
+  Example: `br,gz,none`. Default: `br`.
 
 Ultimately, the file name has the following format:
 
 ```js
-`${prefix}${platform}-${arch}-${abi}${suffix}.${compression}`
+`${prefix}${platform}-${arch}-${abi}${suffix}${compression}`
 ```
 
 Where:
@@ -133,7 +136,7 @@ Where:
 * `arch` is [process.arch](https://nodejs.org/api/process.html#process_process_arch).
 * `abi` is [process.versions.modules](https://nodejs.org/api/process.html#process_process_versions).
 * `suffix` is a user-supplied value (see above).
-* `compression` can be `br` (if available on the platform) or `gz`.
+* `compression` can be `.br` (if available on the platform), `.gz`, or an empty string (*since 1.4.0*) if no compression was applied.
 
 Example with default values: `linux-x64-83.br`.
 
