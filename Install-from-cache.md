@@ -91,7 +91,7 @@ This script is meant to be run using `npm run`. It relies on
 Ultimately, the downloadable file name has the following format:
 
 ```js
-`${host}/${user}/${repo}/releases/download/${tag}/${prefix}${platform}-${arch}-${abi}${suffix}.${compression}`
+`${host}/${user}/${repo}/releases/download/${tag}/${prefix}${platform}-${arch}-${abi}${suffix}${compression}`
 ```
 
 Where:
@@ -108,7 +108,7 @@ Where:
 * `arch` is based on [process.arch](https://nodejs.org/api/process.html#process_process_arch).
 * `abi` is based on [process.versions.modules](https://nodejs.org/api/process.html#process_process_versions).
 * `suffix` is a user-supplied value (see above).
-* `compression` can be `br` or `gz`.
+* `compression` can be `.br`, `.gz` or an empty string (*since 1.4.0*) if no compression was applied.
 
 *Since 1.3.1*: `platform`, `arch` and `abi` can be manually overridden for cross-platform builds. It allows specifying a different pre-compiled module to be fetched. In this case, no build verification is done. See "Recognized NPM parameters" below to learn how to override platform-specific parameters.
 
@@ -173,3 +173,7 @@ Where `TAG` is a version name. Example: https://github.com/uhop/node-re2/release
 These notes are kept here for posterity:
 
 * Unfortunately, NPM 7 introduced an error: `npm ci` does not build a binary extension. If you encountered this problem, please use `npm i` instead. The bug was filed with NPM: https://github.com/npm/cli/issues/2169
+
+## Yarn & PNPM
+
+Both those package managers were confused by the `npm 7` change and removed too much variables. Bugs were filed with them and fixed.
