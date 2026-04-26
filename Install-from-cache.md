@@ -53,6 +53,7 @@ When a project, which uses `install-artifact-from-github`, is being installed, i
 * `DOWNLOAD_HOST` &mdash; if set, its value is used instead of `https://github.com`.
 * *(Since 1.3.0)* `DOWNLOAD_SKIP_PATH` &mdash; if set to a non-empty value, it allows to skip a project-specific part of path. See below for more details.
 * *(Since 1.3.0)* `DOWNLOAD_SKIP_VER` &mdash; if set to a non-empty value, it allows to skip a version-specific part of path. See below for more details.
+* *(Since 1.5.0)* `DOWNLOAD_AGENT` &mdash; path to a JS module whose default export is an `http.Agent` instance. Used as the `agent` option for every download. Useful for routing through corporate HTTP/HTTPS/SOCKS proxies. The variable name can be overridden with `--agent-var` (see below) for project-specific isolation. See [Using a proxy](./Using-a-proxy) for details and examples.
 
 This script is meant to be run using `npm run`. It relies on
 [npm environment variables](https://docs.npmjs.com/misc/config#environment-variables) to learn about the project.
@@ -87,6 +88,14 @@ This script is meant to be run using `npm run`. It relies on
   * Used only if `--skip-ver` is not specified.
   * If it is not specified, `DOWNLOAD_SKIP_VER` name is assumed.
   * If the specified environment variable is non-empty, a version-specific part of the path should be skipped.
+* *(Since 1.5.0)* `--agent module-path` &mdash; path to a JS module whose default export is an `http.Agent` instance. Used as the `agent` option for every HTTP(S) download. Resolved relative to `process.cwd()`.
+  * If specified and non-empty, its value wins over any `--agent-var` env var.
+* *(Since 1.5.0)* `--agent-var ENVVAR` &mdash; provides the name of an environment variable whose value will specify the agent module path.
+  Example: `--agent-var RE2_DOWNLOAD_AGENT`.
+  * Used only if `--agent` is not specified.
+  * If it is not specified, `DOWNLOAD_AGENT` name is assumed.
+  * If the specified environment variable is empty, no agent is used (default behavior).
+  * See [Using a proxy](./Using-a-proxy) for end-to-end examples.
 
 Ultimately, the downloadable file name has the following format:
 
