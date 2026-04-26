@@ -16,6 +16,7 @@ This is a no-dependency micro helper for developers of binary addons for Node. I
   * Can be used to [build and save locally](./Build-artifacts-locally).
 * [install-from-cache](./Install-from-cache) retrieves a previously saved artifact, tests if it works properly, and rebuilds a project from sources in the case of failure.
   * Supports an optional [HTTP/HTTPS/SOCKS proxy](./Using-a-proxy) for corporate / enterprise environments.
+  * Supports [N-API binaries](./Using-N-API) (single binary per platform/arch, no per-Node-major rebuilds).
 
 In general, it can save your users from a long recompilation and, in some cases, even save them from installing build tools.
 By using GitHub facilities ([Releases](https://docs.github.com/en/github/administering-a-repository/about-releases)

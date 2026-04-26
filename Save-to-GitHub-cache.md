@@ -119,11 +119,16 @@ It is very likely that our package uses [install-from-cache](./Install-from-cach
 * `--format format` &mdash; (*since 1.4.0*) provides a list of compression formats used to save an artifact.
   It can be a comma-separated string of `br` for `brotli`, `gz` for `gzip`, and/or `none` for no compression.
   Example: `br,gz,none`. Default: `br`.
+* *(Since 1.6.0)* `--napi level` &mdash; declare the N-API version this binary targets. When set, the URL slot that normally encodes the Node ABI is replaced with `napi-v${level}`, producing names like `${prefix}linux-x64-napi-v8${suffix}`. The matching `install-from-cache` invocation must pass the same `--napi` (or read it from the same env var). See [Using N-API](./Using-N-API).
+* *(Since 1.6.0)* `--napi-var ENVVAR` &mdash; provides the name of an environment variable whose value will specify the N-API level.
+  Example: `--napi-var RE2_NAPI`.
+  * Used only if `--napi` is not specified.
+  * If it is not specified, `DOWNLOAD_NAPI` name is assumed.
 
 Ultimately, the file name has the following format:
 
 ```js
-`${prefix}${platform}-${arch}-${abi}${suffix}${compression}`
+`${prefix}${platform}-${arch}-${abiSlot}${suffix}${compression}`
 ```
 
 Where:
@@ -134,11 +139,14 @@ Where:
     [musl](https://musl.libc.org/) used by distributions like [Alpine](https://alpinelinux.org/).
     Such platforms have a code `linux-musl`.
 * `arch` is [process.arch](https://nodejs.org/api/process.html#process_process_arch).
-* `abi` is [process.versions.modules](https://nodejs.org/api/process.html#process_process_versions).
+* `abiSlot` is either:
+  * `napi-v${level}` if `--napi` (or the env var) declares an N-API level. *(Since 1.6.0)*
+  * Otherwise [process.versions.modules](https://nodejs.org/api/process.html#process_process_versions) (the legacy Node ABI version).
 * `suffix` is a user-supplied value (see above).
 * `compression` can be `.br` (if available on the platform), `.gz`, or an empty string (*since 1.4.0*) if no compression was applied.
 
-Example with default values: `linux-x64-83.br`.
+Example with default values (legacy ABI): `linux-x64-83.br`.
+Example with `--napi 8`: `linux-x64-napi-v8.br`.
 
 # Example
 

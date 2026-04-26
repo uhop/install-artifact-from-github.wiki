@@ -54,6 +54,7 @@ When a project, which uses `install-artifact-from-github`, is being installed, i
 * *(Since 1.3.0)* `DOWNLOAD_SKIP_PATH` &mdash; if set to a non-empty value, it allows to skip a project-specific part of path. See below for more details.
 * *(Since 1.3.0)* `DOWNLOAD_SKIP_VER` &mdash; if set to a non-empty value, it allows to skip a version-specific part of path. See below for more details.
 * *(Since 1.5.0)* `DOWNLOAD_AGENT` &mdash; path to a JS module whose default export is an `http.Agent` instance. Used as the `agent` option for every download. Useful for routing through corporate HTTP/HTTPS/SOCKS proxies. The variable name can be overridden with `--agent-var` (see below) for project-specific isolation. See [Using a proxy](./Using-a-proxy) for details and examples.
+* *(Since 1.6.0)* `DOWNLOAD_NAPI` &mdash; if set to an integer N-API level, the URL slot that normally encodes the Node ABI is replaced with `napi-v${level}`. Equivalent to `--napi`; the variable name can be overridden with `--napi-var`. See [Using N-API](./Using-N-API).
 
 This script is meant to be run using `npm run`. It relies on
 [npm environment variables](https://docs.npmjs.com/misc/config#environment-variables) to learn about the project.
@@ -96,12 +97,21 @@ This script is meant to be run using `npm run`. It relies on
   * If it is not specified, `DOWNLOAD_AGENT` name is assumed.
   * If the specified environment variable is empty, no agent is used (default behavior).
   * See [Using a proxy](./Using-a-proxy) for end-to-end examples.
+* *(Since 1.6.0)* `--napi level` &mdash; declare the N-API version this addon's binary targets. When set, the URL slot that normally encodes the Node ABI (`process.versions.modules`) is replaced with `napi-v${level}`. Example: `--napi 8` produces asset names like `${prefix}linux-x64-napi-v8${suffix}`.
+* *(Since 1.6.0)* `--napi-var ENVVAR` &mdash; provides the name of an environment variable whose value will specify the N-API level.
+  Example: `--napi-var RE2_NAPI`.
+  * Used only if `--napi` is not specified.
+  * If it is not specified, `DOWNLOAD_NAPI` name is assumed.
+  * If the specified environment variable is empty, the legacy ABI slot is used.
+  * See [Using N-API](./Using-N-API) for the full picture and runtime support matrix.
 
 Ultimately, the downloadable file name has the following format:
 
 ```js
-`${host}/${user}/${repo}/releases/download/${tag}/${prefix}${platform}-${arch}-${abi}${suffix}${compression}`
+`${host}/${user}/${repo}/releases/download/${tag}/${prefix}${platform}-${arch}-${abiSlot}${suffix}${compression}`
 ```
+
+The `abiSlot` is either `napi-v${level}` *(since 1.6.0, when `--napi`/`DOWNLOAD_NAPI` is set)* or the legacy Node ABI from [`process.versions.modules`](https://nodejs.org/api/process.html#process_process_versions).
 
 Where:
 
