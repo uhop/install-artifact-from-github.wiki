@@ -26,4 +26,4 @@ The motivation for this project can be found in [Why???](./Why%3F%3F%3F)
 
 # Supported Node versions
 
-Generally, we support all current Node versions that are not EOL. At the time of writing (11/14/2023) these are versions 18, 20, and 21.
+We support all currently active Node versions. As of writing (April 2026) these are 20, 22, 24 (LTS) and 25 (current). The package declares `engines.node": ">=18"` since 1.5.0; older Node will refuse to install (or emit an `EBADENGINE` warning).
