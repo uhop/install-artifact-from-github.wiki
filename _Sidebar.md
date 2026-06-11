@@ -1,6 +1,6 @@
 <!-- markdownlint-disable first-line-heading -->
 
-🔍 [Search the wiki](https://github.com/search?q=repo%3Auhop%2Finstall-artifact-from-github&type=wikis)
+&#128269; [Search the wiki](Home#search)
 
 ### [install-artifact-from-github](Home)
 

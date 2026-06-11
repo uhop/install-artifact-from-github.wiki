@@ -1,4 +1,4 @@
-Some users — typically in corporate / enterprise environments — sit behind an HTTP, HTTPS, or SOCKS proxy and need `install-from-cache` to route asset downloads through it. This page explains how.
+Some users &mdash; typically in corporate / enterprise environments &mdash; sit behind an HTTP, HTTPS, or SOCKS proxy and need `install-from-cache` to route asset downloads through it. This page explains how.
 
 # Why opt-in?
 
@@ -12,11 +12,11 @@ Point `install-from-cache` at a JavaScript module whose **default export** is an
 
 There are three ways to specify the path, in order of precedence:
 
-1. `--agent <path>` CLI flag — direct path, wins over everything else.
-2. `--agent-var <ENVVAR>` CLI flag — name of an environment variable to read the path from. Used by libraries that want a **project-specific** env var (e.g. `RE2_DOWNLOAD_AGENT`) so multiple addons in the same environment don't collide.
-3. `DOWNLOAD_AGENT` environment variable — the default fallback, used if neither flag is set.
+1. `--agent <path>` CLI flag &mdash; direct path, wins over everything else.
+2. `--agent-var <ENVVAR>` CLI flag &mdash; name of an environment variable to read the path from. Used by libraries that want a **project-specific** env var (e.g. `RE2_DOWNLOAD_AGENT`) so multiple addons in the same environment don't collide.
+3. `DOWNLOAD_AGENT` environment variable &mdash; the default fallback, used if neither flag is set.
 
-If none of these resolve to a path, nothing changes — connections are direct, exactly like before.
+If none of these resolve to a path, nothing changes &mdash; connections are direct, exactly like before.
 
 If a path is specified but the module fails to load (typo, missing dep, syntax error), `install-from-cache` prints a warning to stderr and falls back to direct connections. **It does not abort.** This is by design: a misconfigured proxy shouldn't break installs that would otherwise succeed.
 
@@ -48,7 +48,7 @@ Now consumers run:
 YOURPKG_DOWNLOAD_AGENT=./proxy-agent.js npm install your-pkg
 ```
 
-…and the proxy applies only to your package. This matches the existing convention for `--host-var` / `--skip-path-var` / `--skip-ver-var`.
+&hellip;and the proxy applies only to your package. This matches the existing convention for `--host-var` / `--skip-path-var` / `--skip-ver-var`.
 
 ## The agent thunk
 
@@ -105,7 +105,7 @@ const proxyUrl = process.env.HTTPS_PROXY || process.env.https_proxy;
 export default proxyUrl ? new HttpsProxyAgent(proxyUrl) : false;
 ```
 
-Note that `https-proxy-agent` does *not* read env vars itself — you wire that up in the thunk. The `false` fallback means "no proxy, use the default agent."
+Note that `https-proxy-agent` does *not* read env vars itself &mdash; you wire that up in the thunk. The `false` fallback means "no proxy, use the default agent."
 
 ## `proxy-agent` (kitchen sink)
 
@@ -172,7 +172,7 @@ Applies to every project on the machine that uses `install-from-cache` and doesn
 
 # Troubleshooting
 
-* **"Failed to load download agent"** — the path is wrong, the file has a syntax error, or a package referenced inside it isn't installed. Check the stderr message; the install will continue without a proxy.
+* **"Failed to load download agent"** &mdash; the path is wrong, the file has a syntax error, or a package referenced inside it isn't installed. Check the stderr message; the install will continue without a proxy.
 * **Module path resolution.** Path inputs (CLI or env) accept a filesystem path (relative or absolute). Resolved against `process.cwd()` (which is your project root when invoked via `npm install`). For a bare package name, prefix with `./node_modules/<name>/...` or write a local thunk that imports it.
 * **The agent doesn't support HTTPS.** `install-from-cache` makes both HTTPS (the GitHub default) and HTTP requests (when `DOWNLOAD_HOST` overrides to plain HTTP). The agent must handle whichever scheme your downloads use. `proxy-agent` and `EnvHttpProxyAgent` handle both; `https-proxy-agent` handles HTTPS only; `http-proxy-agent` handles HTTP only.
 * **CONNECT auth.** Most agents accept credentials via the URL: `http://user:pass@proxy.corp:8080`. Embed them in `HTTPS_PROXY` and the agent forwards `Proxy-Authorization` automatically.
@@ -180,5 +180,5 @@ Applies to every project on the machine that uses `install-from-cache` and doesn
 
 # See also
 
-* [Install-from-cache](./Install-from-cache) — the `install-from-cache` reference, including all environment variables.
-* [Making a local mirror](./Making-local-mirror) — alternative for environments where outbound traffic to `github.com` is blocked entirely.
+* [Install-from-cache](./Install-from-cache) &mdash; the `install-from-cache` reference, including all environment variables.
+* [Making a local mirror](./Making-local-mirror) &mdash; alternative for environments where outbound traffic to `github.com` is blocked entirely.
