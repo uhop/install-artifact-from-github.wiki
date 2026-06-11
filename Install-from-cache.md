@@ -173,6 +173,10 @@ The realistic complex example can be found in [uhop/node-re2](https://github.com
 
 # Notes
 
+## NPM 12
+
+Starting with npm 12 (July 2026), npm does not run dependency lifecycle scripts by default. `install-from-cache` runs as the consuming package's `install` script, so end users must approve that package once (`npm approve-scripts <addon>`) — otherwise neither the prebuilt download nor the `node-gyp` fallback runs. See [NPM 12 and install scripts](NPM-12-and-install-scripts) for the consumer flow and author guidance.
+
 ## What builds are available?
 
 It can be checked on GitHub using a URL like this:
