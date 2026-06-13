@@ -10,19 +10,18 @@ npm 11.16.0 (May 2026) introduced the same machinery in advisory mode: scripts s
 
 # Why it matters for this project
 
-`install-from-cache` runs as the **consuming addon's `install` script**. Under npm 12 defaults, a plain `npm install <addon>` runs neither the prebuilt-artifact download **nor** the `node-gyp` fallback &mdash; the addon ends up without its binary, and the first `require()` of it fails with a missing-module error. Nothing in this helper can bypass the gate: it is a consumer-side security decision, the same one that hits every native addon (Playwright, Puppeteer, Electron, sharp, ...).
+`install-from-cache` runs as the **consuming addon's `install` script**. Under npm 12 defaults, a plain `npm install <addon>` fails with `ESTRICTALLOWSCRIPTS` before running anything &mdash; neither the prebuilt-artifact download **nor** the `node-gyp` fallback fires, and nothing is installed (the failure is atomic). Nothing in this helper can bypass the gate: it is a consumer-side security decision, the same one that hits every native addon (Playwright, Puppeteer, Electron, sharp, ...).
 
 # For end users: approving an addon
 
-Approve the addon once per project &mdash; npm records the approval in your `package.json`:
+Approve the addon once per project &mdash; npm records the approval in the `allowScripts` field of your `package.json`. The simplest flow is to pre-approve before installing:
 
 ```bash
-npm install some-addon       # npm warns: install scripts were not run
-npm approve-scripts some-addon
-npm rebuild some-addon       # runs the addon's install script now
+npm pkg set allowScripts.some-addon=true --json
+npm install some-addon
 ```
 
-Or pre-approve before installing, by adding to your project's `package.json`:
+or equivalently, add to your project's `package.json` by hand:
 
 ```json
 {
@@ -32,12 +31,21 @@ Or pre-approve before installing, by adding to your project's `package.json`:
 }
 ```
 
+On npm 11.16+ (advisory mode, before npm 12) `npm install some-addon` still runs the scripts and just warns &mdash; there `npm approve-scripts some-addon` after the install silences the warning and future-proofs the project.
+
+Under npm 12, recovering *after* the `ESTRICTALLOWSCRIPTS` failure takes an extra step, because `npm approve-scripts` only matches **installed** packages and the failed install left nothing behind:
+
+```bash
+npm install some-addon --ignore-scripts   # install with scripts skipped
+npm approve-scripts some-addon            # record the approval
+npm rebuild some-addon                    # run the addon's install script now
+```
+
 Useful details:
 
 - **Approvals are version-pinned by default** &mdash; `npm approve-scripts some-addon` writes `"some-addon@1.2.3": true`, so a version update re-prompts. Use `npm approve-scripts --no-allow-scripts-pin some-addon` to approve all versions.
 - `npm approve-scripts --allow-scripts-pending` lists the packages awaiting review without changing anything.
-- `npm deny-scripts some-addon` records an explicit refusal (the addon will not build; you will get the missing-binary error at runtime).
-- On npm 11.16.0+ (before npm 12) everything still works without approval &mdash; you just see the summary warning. Approving early means no surprises in July.
+- `npm deny-scripts some-addon` records an explicit refusal &mdash; the install then succeeds with the addon's scripts silently skipped, and you get the missing-binary error at runtime.
 
 # For addon authors using this helper
 
