@@ -1,6 +1,6 @@
 The full release history of `install-artifact-from-github`. The [README](https://github.com/uhop/install-artifact-from-github#release-history) shows the recent releases only.
 
-# 1.7.0 (unreleased)
+# 1.7.0 (2026-07-07)
 
 **Optional artifact integrity verification.** A new [hash-github-cache](hash‐github‐cache) utility records the SHA-256 of each published binary into the addon's `package.json` as an `artifactHashes` bag; [install-from-cache](install‐from‐cache) then verifies every download from the canonical GitHub source against that bag before writing it, and rebuilds from source on a mismatch. Because the bag ships in the immutable npm package, it defends against a post-publish swap of a mutable release asset &mdash; with no signing key, no extra network call, and no dependency. Opt-in per addon and source-scoped (mirrors are not checked). See [Verifying artifacts](Verifying-artifacts).
 

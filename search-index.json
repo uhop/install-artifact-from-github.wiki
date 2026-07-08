@@ -52,7 +52,7 @@
       "title": "install-artifact-from-github",
       "heading": "Start here",
       "anchor": "start-here",
-      "text": "New to the project? Read in this order, then dip into the reference pages below: Save to GitHub cache — set up CI to build and publish artifacts on every release tag. Install from cache — what happens on the user's machine, and every knob the installer takes. NPM 12 and install scripts — the approval step your users will need from July 2026."
+      "text": "New to the project? Read in this order, then dip into the reference pages below: save-to-github-cache — set up CI to build and publish artifacts on every release tag. install-from-cache — what happens on the user's machine, and every knob the installer takes. NPM 12 and install scripts — the approval step your users will need from July 2026."
     },
     {
       "id": 6,
@@ -60,7 +60,7 @@
       "title": "install-artifact-from-github",
       "heading": "Documentation",
       "anchor": "documentation",
-      "text": "Reference Install from cache — the consumer-side utility: flags, environment variables, the asset URL format, npm parameters. Save to GitHub cache — the CI-side utility: flags, compression formats, a GitHub Actions workflow example. Hash GitHub cache — the release-side utility: generate and check the integrity hash bag. Guides Verifying artifacts — pin per-release SHA-256 hashes so downloads are checked against what you published. Using N-API — ship one binary per platform/arch instead of one per Node major. Using a proxy — route downloads through corporate HTTP/HTTPS/SOCKS proxies. Making a local mirror — serve artifacts from an internal host or the local filesystem. Build artifacts locally — save artifacts manually for exotic configurations. NPM 12 and install scripts — the consumer-side approval flow required by npm 12. Project Release notes — the full release history with dates. Why??? — the motivation for this project."
+      "text": "Reference install-from-cache — the consumer-side utility: flags, environment variables, the asset URL format, npm parameters. save-to-github-cache — the CI-side utility: flags, compression formats, a GitHub Actions workflow example. hash-github-cache — the release-side utility: generate and check the integrity hash bag. Guides Verifying artifacts — pin per-release SHA-256 hashes so downloads are checked against what you published. Using N-API — ship one binary per platform/arch instead of one per Node major. Using a proxy — route downloads through corporate HTTP/HTTPS/SOCKS proxies. Making a local mirror — serve artifacts from an internal host or the local filesystem. Build artifacts locally — save artifacts manually for exotic configurations. NPM 12 and install scripts — the consumer-side approval flow required by npm 12. Project Release notes — the full release history with dates. Why??? — the motivation for this project."
     },
     {
       "id": 7,
@@ -177,23 +177,23 @@
     {
       "id": 21,
       "page": "Release-notes",
-      "title": "1.7.0 (unreleased)",
-      "heading": "1.7.0 (unreleased)",
+      "title": "1.7.0 (2026-07-07)",
+      "heading": "1.7.0 (2026-07-07)",
       "anchor": "",
       "text": "The full release history of install-artifact-from-github. The README shows the recent releases only."
     },
     {
       "id": 22,
       "page": "Release-notes",
-      "title": "1.7.0 (unreleased)",
-      "heading": "1.7.0 (unreleased)",
-      "anchor": "170-unreleased",
+      "title": "1.7.0 (2026-07-07)",
+      "heading": "1.7.0 (2026-07-07)",
+      "anchor": "170-2026-07-07",
       "text": "Optional artifact integrity verification. A new hash-github-cache utility records the SHA-256 of each published binary into the addon's package.json as an artifactHashes bag; install-from-cache then verifies every download from the canonical GitHub source against that bag before writing it, and rebuilds from source on a mismatch. Because the bag ships in the immutable npm package, it defends against a post-publish swap of a mutable release asset — with no signing key, no extra network call, and no dependency. Opt-in per addon and source-scoped (mirrors are not checked). See Verifying artifacts. Also added --force-build / --force-build-var / DOWNLOADFORCEBUILD to install-from-cache: a clearly-named way to skip the prebuilt download entirely and build from sources."
     },
     {
       "id": 23,
       "page": "Release-notes",
-      "title": "1.7.0 (unreleased)",
+      "title": "1.7.0 (2026-07-07)",
       "heading": "1.6.0 (2026-04-26)",
       "anchor": "160-2026-04-26",
       "text": "N-API support. Both utilities accept --napi level / --napi-var ENVVAR (default: DOWNLOADNAPI): when an N-API level is declared, the URL slot that normally encodes the Node ABI (process.versions.modules) becomes napi-v${level}, collapsing the per-Node-major build matrix to one binary per platform/arch. See Using N-API."
@@ -201,7 +201,7 @@
     {
       "id": 24,
       "page": "Release-notes",
-      "title": "1.7.0 (unreleased)",
+      "title": "1.7.0 (2026-07-07)",
       "heading": "1.5.0 (2026-04-26)",
       "anchor": "150-2026-04-26",
       "text": "Optional proxy support for corporate / enterprise environments: --agent / --agent-var / DOWNLOADAGENT point at a module whose default export is an http.Agent — you bring your own proxy package, the helper stays zero-dependency. See Using a proxy. The package was converted to ESM, and the minimum supported Node is now 18 (engines.node: \">=18\")."
@@ -209,7 +209,7 @@
     {
       "id": 25,
       "page": "Release-notes",
-      "title": "1.7.0 (unreleased)",
+      "title": "1.7.0 (2026-07-07)",
       "heading": "Earlier releases",
       "anchor": "earlier-releases",
       "text": "1.4.0 (2025-05-12) — added support for uncompressed artifacts and selective compression format (--format). 1.3.5 (2023-11-15) — propagated the previous timeout fix to the saving utility. 1.3.4 (2023-11-15) — minor fixes + a timeout fix: use a new default agent for GET. Thx, Laura Hausmann. 1.3.3 (2023-05-25) — minor refactor, added support for a personal token. 1.3.2 (2022-12-19) — added support for the 204 response and error logging. 1.3.1 (2022-06-12) — added a way to specify a custom build, thx Grisha Pushkov + a test. 1.3.0 (2021-12-26) — enhanced support for custom mirrors. 1.2.0 (2020-11-13) — support for NPM >= 7. 1.1.3 (2020-10-16) — technical release: updated docs. 1.1.2 (2020-10-16) — technical release: updated docs. 1.1.1 (2020-10-11) — numerous bugfixes to please the GitHub REST API. 1.1.0 (2020-10-11) — moved save-to-github here from a separate project, reduced 3rd-party dependencies. 1.0.2 (2020-07-15) — fixed a yarn-specific bug. 1.0.1 (2020-07-15) — fixed a bug in the environment variable parameter. 1.0.0 (2020-07-14) — initial release (extracted from node-re2)."
