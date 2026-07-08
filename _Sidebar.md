@@ -6,11 +6,13 @@
 
 **Reference**
 
-- [Install from cache](Install-from-cache)
-- [Save to GitHub cache](Save-to-GitHub-cache)
+- [install-from-cache](install‐from‐cache)
+- [save-to-github-cache](save‐to‐github‐cache)
+- [hash-github-cache](hash‐github‐cache)
 
 **Guides**
 
+- [Verifying artifacts](Verifying-artifacts)
 - [Using N-API](Using-N-API)
 - [Using a proxy](Using-a-proxy)
 - [Making a local mirror](Making-local-mirror)

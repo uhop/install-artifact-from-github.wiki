@@ -1,4 +1,4 @@
-# Dashboard
+# install-artifact-from-github
 
 [![Node.js CI][node-ci-img]][node-ci-url]
 [![NPM version][npm-img]][npm-url]
@@ -10,10 +10,11 @@
 
 # About
 
-A no-dependency micro helper for developers of binary addons for Node &mdash; two small one-file utilities integrated with [GitHub releases](https://docs.github.com/en/free-pro-team@latest/github/administering-a-repository/about-releases):
+A no-dependency micro helper for developers of binary addons for Node &mdash; three small one-file utilities integrated with [GitHub releases](https://docs.github.com/en/free-pro-team@latest/github/administering-a-repository/about-releases):
 
-- [save-to-github-cache](Save-to-GitHub-cache) &mdash; uploads a built binary artifact to a GitHub release from CI, named by platform, architecture, and Node ABI (or N-API level).
-- [install-from-cache](Install-from-cache) &mdash; downloads the matching artifact on the user's machine at install time, verifies it, and falls back to building from sources on any failure.
+- [save-to-github-cache](save‐to‐github‐cache) &mdash; uploads a built binary artifact to a GitHub release from CI, named by platform, architecture, and Node ABI (or N-API level).
+- [install-from-cache](install‐from‐cache) &mdash; downloads the matching artifact on the user's machine at install time, optionally verifies its integrity, and falls back to building from sources on any failure.
+- [hash-github-cache](hash‐github‐cache) &mdash; _(since 1.7.0)_ records the SHA-256 of each published artifact into the addon's `package.json` so downloads can be verified against it.
 
 The motivation for this project: [Why???](Why%3F%3F%3F)
 
@@ -29,19 +30,21 @@ Starting with npm 12 (July 2026), npm does not run dependency lifecycle scripts 
 
 New to the project? Read in this order, then dip into the reference pages below:
 
-1. [Save to GitHub cache](Save-to-GitHub-cache) &mdash; set up CI to build and publish artifacts on every release tag.
-2. [Install from cache](Install-from-cache) &mdash; what happens on the user's machine, and every knob the installer takes.
+1. [save-to-github-cache](save‐to‐github‐cache) &mdash; set up CI to build and publish artifacts on every release tag.
+2. [install-from-cache](install‐from‐cache) &mdash; what happens on the user's machine, and every knob the installer takes.
 3. [NPM 12 and install scripts](NPM-12-and-install-scripts) &mdash; the approval step your users will need from July 2026.
 
 # Documentation
 
 **Reference**
 
-- [Install from cache](Install-from-cache) &mdash; the consumer-side utility: flags, environment variables, the asset URL format, npm parameters.
-- [Save to GitHub cache](Save-to-GitHub-cache) &mdash; the CI-side utility: flags, compression formats, a GitHub Actions workflow example.
+- [install-from-cache](install‐from‐cache) &mdash; the consumer-side utility: flags, environment variables, the asset URL format, npm parameters.
+- [save-to-github-cache](save‐to‐github‐cache) &mdash; the CI-side utility: flags, compression formats, a GitHub Actions workflow example.
+- [hash-github-cache](hash‐github‐cache) &mdash; the release-side utility: generate and check the integrity hash bag.
 
 **Guides**
 
+- [Verifying artifacts](Verifying-artifacts) &mdash; pin per-release SHA-256 hashes so downloads are checked against what you published.
 - [Using N-API](Using-N-API) &mdash; ship one binary per platform/arch instead of one per Node major.
 - [Using a proxy](Using-a-proxy) &mdash; route downloads through corporate HTTP/HTTPS/SOCKS proxies.
 - [Making a local mirror](Making-local-mirror) &mdash; serve artifacts from an internal host or the local filesystem.

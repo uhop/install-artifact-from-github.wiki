@@ -116,7 +116,7 @@ The bin auto-detects musl via `getconf` / `ldd` and tags the asset name accordin
 
 # See also
 
-- [Install-from-cache](./Install-from-cache) &mdash; the install bin's full reference, including all flags and env vars.
-- [Save-to-GitHub-cache](./Save-to-GitHub-cache) &mdash; the upload bin's reference.
+- [install‐from‐cache](./install‐from‐cache) &mdash; the install bin's full reference, including all flags and env vars.
+- [save‐to‐github‐cache](./save‐to‐github‐cache) &mdash; the upload bin's reference.
 - [Node-API documentation](https://nodejs.org/api/n-api.html) &mdash; official spec.
 - [`node-addon-api`](https://github.com/nodejs/node-addon-api) &mdash; recommended C++ wrapper for writing N-API addons.

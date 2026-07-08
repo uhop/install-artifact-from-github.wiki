@@ -1,5 +1,11 @@
 The full release history of `install-artifact-from-github`. The [README](https://github.com/uhop/install-artifact-from-github#release-history) shows the recent releases only.
 
+# 1.7.0 (unreleased)
+
+**Optional artifact integrity verification.** A new [hash-github-cache](hash‐github‐cache) utility records the SHA-256 of each published binary into the addon's `package.json` as an `artifactHashes` bag; [install-from-cache](install‐from‐cache) then verifies every download from the canonical GitHub source against that bag before writing it, and rebuilds from source on a mismatch. Because the bag ships in the immutable npm package, it defends against a post-publish swap of a mutable release asset &mdash; with no signing key, no extra network call, and no dependency. Opt-in per addon and source-scoped (mirrors are not checked). See [Verifying artifacts](Verifying-artifacts).
+
+Also added `--force-build` / `--force-build-var` / `DOWNLOAD_FORCE_BUILD` to `install-from-cache`: a clearly-named way to skip the prebuilt download entirely and build from sources.
+
 # 1.6.0 (2026-04-26)
 
 **N-API support.** Both utilities accept `--napi level` / `--napi-var ENVVAR` (default: `DOWNLOAD_NAPI`): when an N-API level is declared, the URL slot that normally encodes the Node ABI (`process.versions.modules`) becomes `napi-v${level}`, collapsing the per-Node-major build matrix to one binary per platform/arch. See [Using N-API](Using-N-API).

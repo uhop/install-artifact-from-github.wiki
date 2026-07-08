@@ -12,7 +12,7 @@ There are bazillions of helpers, which help to precompile artifacts and use them
 
 That's why I arrogantly decided that I can do better.
 
-* The project is essentially two one-file utilities.
+* The project is essentially three one-file utilities.
   * `install-from-cache` is **less than 250 lines**.
   * `save-to-github-cache` is **less than 150 lines**.
   * Both files can be easily inspected to make sure there is no funny business or bugs.

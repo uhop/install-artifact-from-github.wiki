@@ -20,7 +20,7 @@ If none of these resolve to a path, nothing changes &mdash; connections are dire
 
 If a path is specified but the module fails to load (typo, missing dep, syntax error), `install-from-cache` prints a warning to stderr and falls back to direct connections. **It does not abort.** This is by design: a misconfigured proxy shouldn't break installs that would otherwise succeed.
 
-> **Library authors:** if your package's `install` script invokes `install-from-cache`, prefer passing `--agent-var YOURPACKAGE_DOWNLOAD_AGENT` so consumers of your library can configure a proxy that applies *only* to your package, without affecting other addons that also use `install-artifact-from-github`. This mirrors how the existing `--host-var` / `--skip-path-var` / `--skip-ver-var` flags namespace `DOWNLOAD_HOST` / `DOWNLOAD_SKIP_PATH` / `DOWNLOAD_SKIP_VER`. See the [`install-from-cache` reference](./Install-from-cache) for the full set of `*-var` flags.
+> **Library authors:** if your package's `install` script invokes `install-from-cache`, prefer passing `--agent-var YOURPACKAGE_DOWNLOAD_AGENT` so consumers of your library can configure a proxy that applies *only* to your package, without affecting other addons that also use `install-artifact-from-github`. This mirrors how the existing `--host-var` / `--skip-path-var` / `--skip-ver-var` flags namespace `DOWNLOAD_HOST` / `DOWNLOAD_SKIP_PATH` / `DOWNLOAD_SKIP_VER`. See the [`install-from-cache` reference](./install‐from‐cache) for the full set of `*-var` flags.
 
 # Quick start
 
@@ -180,5 +180,5 @@ Applies to every project on the machine that uses `install-from-cache` and doesn
 
 # See also
 
-* [Install-from-cache](./Install-from-cache) &mdash; the `install-from-cache` reference, including all environment variables.
+* [install‐from‐cache](./install‐from‐cache) &mdash; the `install-from-cache` reference, including all environment variables.
 * [Making a local mirror](./Making-local-mirror) &mdash; alternative for environments where outbound traffic to `github.com` is blocked entirely.

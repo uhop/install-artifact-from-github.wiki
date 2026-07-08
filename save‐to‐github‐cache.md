@@ -109,7 +109,7 @@ it is meant to be run using a GitHub action. It relies on
 [GitHub action's environment variables](https://docs.github.com/en/actions/configuring-and-managing-workflows/using-environment-variables)
 for security and information on a repository and a tag.
 
-It is very likely that our package uses [install-from-cache](./Install-from-cache) too. In this case, it makes sense to set `DEVELOPMENT_SKIP_GETTING_ASSET` to a non-empty value. This way during the build we are forcing an artifact to be built anew.
+It is very likely that our package uses [install-from-cache](./install‐from‐cache) too. In this case, it makes sense to set `DEVELOPMENT_SKIP_GETTING_ASSET` to a non-empty value. This way during the build we are forcing an artifact to be built anew.
 
 # Command-line parameters
 
@@ -147,6 +147,10 @@ Where:
 
 Example with default values (legacy ABI): `linux-x64-83.br`.
 Example with `--napi 8`: `linux-x64-napi-v8.br`.
+
+# Verifying what you uploaded
+
+*(Since 1.7.0)* once artifacts are on the release, [hash-github-cache](hash‐github‐cache) can record their SHA-256 into your addon's `package.json` so [install-from-cache](install‐from‐cache) verifies every download against them. See [Verifying artifacts](Verifying-artifacts).
 
 # Example
 
