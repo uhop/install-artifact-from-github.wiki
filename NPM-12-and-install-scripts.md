@@ -33,7 +33,7 @@ or equivalently, add to your project's `package.json` by hand:
 
 On npm 11.16+ (advisory mode, before npm 12) `npm install some-addon` still runs the scripts and just warns &mdash; there `npm approve-scripts some-addon` after the install silences the warning and future-proofs the project.
 
-Under npm 12, recovering *after* the `ESTRICTALLOWSCRIPTS` failure takes an extra step, because `npm approve-scripts` only matches **installed** packages and the failed install left nothing behind:
+Under npm 12, recovering _after_ the `ESTRICTALLOWSCRIPTS` failure takes an extra step, because `npm approve-scripts` only matches **installed** packages and the failed install left nothing behind:
 
 ```bash
 npm install some-addon --ignore-scripts   # install with scripts skipped

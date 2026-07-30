@@ -20,7 +20,7 @@ If none of these resolve to a path, nothing changes &mdash; connections are dire
 
 If a path is specified but the module fails to load (typo, missing dep, syntax error), `install-from-cache` prints a warning to stderr and falls back to direct connections. **It does not abort.** This is by design: a misconfigured proxy shouldn't break installs that would otherwise succeed.
 
-> **Library authors:** if your package's `install` script invokes `install-from-cache`, prefer passing `--agent-var YOURPACKAGE_DOWNLOAD_AGENT` so consumers of your library can configure a proxy that applies *only* to your package, without affecting other addons that also use `install-artifact-from-github`. This mirrors how the existing `--host-var` / `--skip-path-var` / `--skip-ver-var` flags namespace `DOWNLOAD_HOST` / `DOWNLOAD_SKIP_PATH` / `DOWNLOAD_SKIP_VER`. See the [`install-from-cache` reference](./install‐from‐cache) for the full set of `*-var` flags.
+> **Library authors:** if your package's `install` script invokes `install-from-cache`, prefer passing `--agent-var YOURPACKAGE_DOWNLOAD_AGENT` so consumers of your library can configure a proxy that applies _only_ to your package, without affecting other addons that also use `install-artifact-from-github`. This mirrors how the existing `--host-var` / `--skip-path-var` / `--skip-ver-var` flags namespace `DOWNLOAD_HOST` / `DOWNLOAD_SKIP_PATH` / `DOWNLOAD_SKIP_VER`. See the [`install-from-cache` reference](./install‐from‐cache) for the full set of `*-var` flags.
 
 # Quick start
 
@@ -74,13 +74,13 @@ module.exports = new ProxyAgent();
 
 Most users do not need the full `proxy-agent`. Here are the realistic choices:
 
-| Package | Weekly downloads | Transitive deps | Covers | When to choose |
-|---|---|---|---|---|
-| [`proxy-agent`](https://www.npmjs.com/package/proxy-agent) | ~27M | ~25 | HTTP, HTTPS-CONNECT, SOCKS, PAC scripts | You don't know which protocol the proxy uses, or your environment uses PAC scripts |
-| [`https-proxy-agent`](https://www.npmjs.com/package/https-proxy-agent) | ~163M | 2 | HTTPS through HTTP CONNECT | The 95% case: your corporate proxy is `http://proxy.corp:8080` and you're downloading from `https://github.com` |
-| [`http-proxy-agent`](https://www.npmjs.com/package/http-proxy-agent) | ~114M | 2 | HTTP through HTTP proxy | You're using `DOWNLOAD_HOST` over plain HTTP through a proxy (rare) |
-| [`socks-proxy-agent`](https://www.npmjs.com/package/socks-proxy-agent) | high | small | SOCKS4/5 | You explicitly need SOCKS |
-| [`undici`](https://www.npmjs.com/package/undici) `EnvHttpProxyAgent` | bundled with Node 18+ | 0 (built-in) | HTTPS-CONNECT with env-var routing | You want zero deps; Node already ships `undici` |
+| Package                                                                | Weekly downloads      | Transitive deps | Covers                                  | When to choose                                                                                                  |
+| ---------------------------------------------------------------------- | --------------------- | --------------- | --------------------------------------- | --------------------------------------------------------------------------------------------------------------- |
+| [`proxy-agent`](https://www.npmjs.com/package/proxy-agent)             | ~27M                  | ~25             | HTTP, HTTPS-CONNECT, SOCKS, PAC scripts | You don't know which protocol the proxy uses, or your environment uses PAC scripts                              |
+| [`https-proxy-agent`](https://www.npmjs.com/package/https-proxy-agent) | ~163M                 | 2               | HTTPS through HTTP CONNECT              | The 95% case: your corporate proxy is `http://proxy.corp:8080` and you're downloading from `https://github.com` |
+| [`http-proxy-agent`](https://www.npmjs.com/package/http-proxy-agent)   | ~114M                 | 2               | HTTP through HTTP proxy                 | You're using `DOWNLOAD_HOST` over plain HTTP through a proxy (rare)                                             |
+| [`socks-proxy-agent`](https://www.npmjs.com/package/socks-proxy-agent) | high                  | small           | SOCKS4/5                                | You explicitly need SOCKS                                                                                       |
+| [`undici`](https://www.npmjs.com/package/undici) `EnvHttpProxyAgent`   | bundled with Node 18+ | 0 (built-in)    | HTTPS-CONNECT with env-var routing      | You want zero deps; Node already ships `undici`                                                                 |
 
 All four `*-proxy-agent` packages share the same author ([Nathan Rajlich, also author of `node-gyp`](https://github.com/TooTallNate)) and live in the [TooTallNate/proxy-agents](https://github.com/TooTallNate/proxy-agents) monorepo.
 
@@ -105,7 +105,7 @@ const proxyUrl = process.env.HTTPS_PROXY || process.env.https_proxy;
 export default proxyUrl ? new HttpsProxyAgent(proxyUrl) : false;
 ```
 
-Note that `https-proxy-agent` does *not* read env vars itself &mdash; you wire that up in the thunk. The `false` fallback means "no proxy, use the default agent."
+Note that `https-proxy-agent` does _not_ read env vars itself &mdash; you wire that up in the thunk. The `false` fallback means "no proxy, use the default agent."
 
 ## `proxy-agent` (kitchen sink)
 
@@ -172,13 +172,13 @@ Applies to every project on the machine that uses `install-from-cache` and doesn
 
 # Troubleshooting
 
-* **"Failed to load download agent"** &mdash; the path is wrong, the file has a syntax error, or a package referenced inside it isn't installed. Check the stderr message; the install will continue without a proxy.
-* **Module path resolution.** Path inputs (CLI or env) accept a filesystem path (relative or absolute). Resolved against `process.cwd()` (which is your project root when invoked via `npm install`). For a bare package name, prefix with `./node_modules/<name>/...` or write a local thunk that imports it.
-* **The agent doesn't support HTTPS.** `install-from-cache` makes both HTTPS (the GitHub default) and HTTP requests (when `DOWNLOAD_HOST` overrides to plain HTTP). The agent must handle whichever scheme your downloads use. `proxy-agent` and `EnvHttpProxyAgent` handle both; `https-proxy-agent` handles HTTPS only; `http-proxy-agent` handles HTTP only.
-* **CONNECT auth.** Most agents accept credentials via the URL: `http://user:pass@proxy.corp:8080`. Embed them in `HTTPS_PROXY` and the agent forwards `Proxy-Authorization` automatically.
-* **Self-signed certs on the proxy.** Set `NODE_EXTRA_CA_CERTS=/path/to/ca-bundle.pem` in your environment. This is a Node-level setting and applies regardless of which agent you use.
+- **"Failed to load download agent"** &mdash; the path is wrong, the file has a syntax error, or a package referenced inside it isn't installed. Check the stderr message; the install will continue without a proxy.
+- **Module path resolution.** Path inputs (CLI or env) accept a filesystem path (relative or absolute). Resolved against `process.cwd()` (which is your project root when invoked via `npm install`). For a bare package name, prefix with `./node_modules/<name>/...` or write a local thunk that imports it.
+- **The agent doesn't support HTTPS.** `install-from-cache` makes both HTTPS (the GitHub default) and HTTP requests (when `DOWNLOAD_HOST` overrides to plain HTTP). The agent must handle whichever scheme your downloads use. `proxy-agent` and `EnvHttpProxyAgent` handle both; `https-proxy-agent` handles HTTPS only; `http-proxy-agent` handles HTTP only.
+- **CONNECT auth.** Most agents accept credentials via the URL: `http://user:pass@proxy.corp:8080`. Embed them in `HTTPS_PROXY` and the agent forwards `Proxy-Authorization` automatically.
+- **Self-signed certs on the proxy.** Set `NODE_EXTRA_CA_CERTS=/path/to/ca-bundle.pem` in your environment. This is a Node-level setting and applies regardless of which agent you use.
 
 # See also
 
-* [install‐from‐cache](./install‐from‐cache) &mdash; the `install-from-cache` reference, including all environment variables.
-* [Making a local mirror](./Making-local-mirror) &mdash; alternative for environments where outbound traffic to `github.com` is blocked entirely.
+- [install‐from‐cache](./install‐from‐cache) &mdash; the `install-from-cache` reference, including all environment variables.
+- [Making a local mirror](./Making-local-mirror) &mdash; alternative for environments where outbound traffic to `github.com` is blocked entirely.

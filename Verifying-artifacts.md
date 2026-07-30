@@ -1,8 +1,8 @@
-*(Since 1.7.0)* [install-from-cache](install‐from‐cache) can verify that a downloaded binary is **byte-for-byte the one you published**, and rebuild from source if it is not. This closes the gap where a network-downloaded artifact is written and loaded with no integrity check. The feature is opt-in per addon, adds no dependency, and never weakens the fall-back-to-source guarantee.
+_(Since 1.7.0)_ [install-from-cache](install‐from‐cache) can verify that a downloaded binary is **byte-for-byte the one you published**, and rebuild from source if it is not. This closes the gap where a network-downloaded artifact is written and loaded with no integrity check. The feature is opt-in per addon, adds no dependency, and never weakens the fall-back-to-source guarantee.
 
 # The problem it solves
 
-A GitHub release asset is *mutable*: a maintainer (or anyone who compromises the account) can replace the binary attached to an already-published release without cutting a new version. Your addon's npm package, by contrast, is *immutable*: a published version can never change. So the trick is to record what the binary should be **inside the immutable npm package**, where an attacker who can swap the mutable release asset cannot also rewrite the expectation.
+A GitHub release asset is _mutable_: a maintainer (or anyone who compromises the account) can replace the binary attached to an already-published release without cutting a new version. Your addon's npm package, by contrast, is _immutable_: a published version can never change. So the trick is to record what the binary should be **inside the immutable npm package**, where an attacker who can swap the mutable release asset cannot also rewrite the expectation.
 
 That record is a **hash bag**: an `artifactHashes` object in your addon's `package.json` mapping each platform slot to the SHA-256 of its binary.
 
@@ -41,8 +41,8 @@ No change is needed on the `install-from-cache` side &mdash; verification switch
 # What gets checked, and what does not
 
 - **Canonical GitHub source, hash matches** &rArr; the artifact is written and used.
-- **Canonical GitHub source, hash mismatches, or the bag has no entry for this platform** &rArr; the artifact is rejected and the install builds from source. The check is *strict*: because a complete bag lists every binary you published, a downloaded binary that is **not** in the bag is treated as something that should not exist.
-- **A custom mirror** (`--host` / `--host-var` / `DOWNLOAD_HOST`) &rArr; **not checked**. A curated mirror deliberately serves the deployer's *own* build, whose bytes need not match your upstream hashes; the mirror is that deployer's trust root. See [Making a local mirror](Making-local-mirror).
+- **Canonical GitHub source, hash mismatches, or the bag has no entry for this platform** &rArr; the artifact is rejected and the install builds from source. The check is _strict_: because a complete bag lists every binary you published, a downloaded binary that is **not** in the bag is treated as something that should not exist.
+- **A custom mirror** (`--host` / `--host-var` / `DOWNLOAD_HOST`) &rArr; **not checked**. A curated mirror deliberately serves the deployer's _own_ build, whose bytes need not match your upstream hashes; the mirror is that deployer's trust root. See [Making a local mirror](Making-local-mirror).
 - **No `artifactHashes` in `package.json`** &rArr; nothing is checked; the installer behaves exactly as it did before (the feature is fully backward-compatible).
 
 "Canonical GitHub source" means the default host &mdash; `GITHUB_SERVER_URL` (set automatically in GitHub Actions, and usable by GitHub Enterprise) or `https://github.com` &mdash; with no mirror override. The hash is computed over the **decompressed** binary, so a mirror that recompresses the same binary into a different wire format does not spuriously fail.
@@ -59,4 +59,4 @@ DOWNLOAD_FORCE_BUILD=1 npm install <addon>
 
 # What it does not defend against
 
-Integrity verification proves a download matches what you published; it cannot defend against a compromise of the *publish* itself. If your npm account is compromised and a **new** malicious version is published, that version carries its own (malicious) bag &mdash; but that is a new, immutable, opt-in release, not a silent swap of an old one. Protect the publish path with npm two-factor authentication.
+Integrity verification proves a download matches what you published; it cannot defend against a compromise of the _publish_ itself. If your npm account is compromised and a **new** malicious version is published, that version carries its own (malicious) bag &mdash; but that is a new, immutable, opt-in release, not a silent swap of an old one. Protect the publish path with npm two-factor authentication.

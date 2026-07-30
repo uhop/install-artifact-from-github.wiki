@@ -29,14 +29,14 @@ When `--napi` is not specified, the bin falls back to the legacy ABI slot (`proc
 
 Pick the **lowest** N-API level that has all the APIs your code uses. The lower you target, the wider the runtime support &mdash; and since N-API is forward-compatible, a binary targeting level 8 keeps working on any newer Node, Bun, or Deno that supports level 8 or higher.
 
-| N-API level | Minimum Node | Notes |
-|---:|---|---|
-| 1 | 8.6 | MVP. Effectively unused today. |
-| 4 | 10.16 | Buffer, threadsafe-functions. |
-| 6 | 14.0 | BigInt, dates, accessors. |
-| 8 | 16.0 | Object freezing, instanceof improvements. **Sensible floor for new projects.** |
-| 9 | 18.17 | Symbol APIs, finalizer ordering. |
-| 10 | 22.0 | Async cleanup hooks, latest property descriptors. |
+| N-API level | Minimum Node | Notes                                                                          |
+| ----------: | ------------ | ------------------------------------------------------------------------------ |
+|           1 | 8.6          | MVP. Effectively unused today.                                                 |
+|           4 | 10.16        | Buffer, threadsafe-functions.                                                  |
+|           6 | 14.0         | BigInt, dates, accessors.                                                      |
+|           8 | 16.0         | Object freezing, instanceof improvements. **Sensible floor for new projects.** |
+|           9 | 18.17        | Symbol APIs, finalizer ordering.                                               |
+|          10 | 22.0         | Async cleanup hooks, latest property descriptors.                              |
 
 (Always check [Node's official version matrix](https://nodejs.org/api/n-api.html#node-api-version-matrix) &mdash; it's authoritative; this table is a quick reference.)
 
@@ -44,12 +44,12 @@ If you're not sure, **8** is a safe default. It's been around since Node 16, get
 
 # Runtime support
 
-| Runtime | N-API support | Notes |
-|---|---|---|
-| **Node 18+** | Full | Recommended target; what this package's `engines.node` requires. |
-| **Bun 1.0+** | Full | Reads `process.versions.napi`; identical asset paths work. |
-| **Deno 2.0+** | Best-effort | Deno's N-API is reasonably stable but evolving. Identical asset paths should work; report issues if they don't. |
-| **Electron** | Use `prebuildify` | This package doesn't yet emit Electron-specific filenames. File an issue if you need it. |
+| Runtime       | N-API support     | Notes                                                                                                           |
+| ------------- | ----------------- | --------------------------------------------------------------------------------------------------------------- |
+| **Node 18+**  | Full              | Recommended target; what this package's `engines.node` requires.                                                |
+| **Bun 1.0+**  | Full              | Reads `process.versions.napi`; identical asset paths work.                                                      |
+| **Deno 2.0+** | Best-effort       | Deno's N-API is reasonably stable but evolving. Identical asset paths should work; report issues if they don't. |
+| **Electron**  | Use `prebuildify` | This package doesn't yet emit Electron-specific filenames. File an issue if you need it.                        |
 
 The downloader itself doesn't gate on runtime &mdash; it sniffs `process.platform` / `process.arch`, downloads the matching `napi-v${level}` asset, and lets the addon's own load path do whatever runtime check it needs. If the running Node/Bun/Deno doesn't support the declared N-API level, the binary fails to load &rarr; `verify-build` fails &rarr; the install falls through to `npm run rebuild` (which will likely also fail with a useful compiler-side error). That's the intended behavior &mdash; the same fallback chain that's been in place since 1.0.
 
@@ -57,12 +57,13 @@ The downloader itself doesn't gate on runtime &mdash; it sniffs `process.platfor
 
 Following the same convention as `--host` / `--host-var` / `DOWNLOAD_HOST`:
 
-| | Direct | Env var (default name) | Env var (custom name) |
-|---|---|---|---|
-| install | `--napi 8` | `DOWNLOAD_NAPI=8` | `--napi-var MYPKG_NAPI` then `MYPKG_NAPI=8` |
-| save | `--napi 8` | `DOWNLOAD_NAPI=8` | `--napi-var MYPKG_NAPI` then `MYPKG_NAPI=8` |
+|         | Direct     | Env var (default name) | Env var (custom name)                       |
+| ------- | ---------- | ---------------------- | ------------------------------------------- |
+| install | `--napi 8` | `DOWNLOAD_NAPI=8`      | `--napi-var MYPKG_NAPI` then `MYPKG_NAPI=8` |
+| save    | `--napi 8` | `DOWNLOAD_NAPI=8`      | `--napi-var MYPKG_NAPI` then `MYPKG_NAPI=8` |
 
 Precedence (highest first):
+
 1. `--napi <level>` flag
 2. Env var named by `--napi-var <NAME>`
 3. `DOWNLOAD_NAPI` env var (default fallback)
@@ -97,7 +98,7 @@ steps:
     with:
       node-version: 24
   - run: npm ci
-  - run: npm run rebuild        # builds your-addon.node for the runner's platform
+  - run: npm run rebuild # builds your-addon.node for the runner's platform
   - run: npm run save-to-github # uploads with --napi 8 -> linux-x64-napi-v8.node.{br,gz}
     env:
       GITHUB_TOKEN: ${{secrets.GITHUB_TOKEN}}

@@ -46,8 +46,8 @@ As you can see our server at `local.mirror` will serve as a mirror of github fil
 
 Sometimes our mirror should be organized differently for a variety of reasons. For example, we want to serve files like that: `/third-party/re2/1.15.2/linux-x64-83.br`. It can be done with the following settings:
 
-* `DOWNLOAD_HOST=https://local.mirror/third-party/re2`
-* `DOWNLOAD_SKIP_PATH=1`
+- `DOWNLOAD_HOST=https://local.mirror/third-party/re2`
+- `DOWNLOAD_SKIP_PATH=1`
 
 In this case, our artifact will be retrieved from:
 
@@ -69,9 +69,9 @@ In order to achieve that, we need to create the following folder structure:
 
 While it is not generally recommended, in some cases a developer can decide to fix a version. In this case, versioning will be excessive. Borrowing the previous example we can modify the setting like that:
 
-* `DOWNLOAD_HOST=https://local.mirror/third-party/re2`
-* `DOWNLOAD_SKIP_PATH=1`
-* `DOWNLOAD_SKIP_VER=1`
+- `DOWNLOAD_HOST=https://local.mirror/third-party/re2`
+- `DOWNLOAD_SKIP_PATH=1`
+- `DOWNLOAD_SKIP_VER=1`
 
 In this case, our artifact will be retrieved from:
 
@@ -83,8 +83,8 @@ If `${host}` does not start from `http://` or `https://`, it is assumed to be a 
 
 For example, we already copied pre-approved binary artifacts to `/opt/third-party/re2`, which is available in our image. By doing so we don't need to open our build system to the internet. It can be done with settings like that:
 
-* `DOWNLOAD_HOST=/opt/third-party/re2`
-* `DOWNLOAD_SKIP_PATH=1`
+- `DOWNLOAD_HOST=/opt/third-party/re2`
+- `DOWNLOAD_SKIP_PATH=1`
 
 In this case, our artifact will be retrieved from:
 

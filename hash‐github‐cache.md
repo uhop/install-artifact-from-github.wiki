@@ -1,4 +1,4 @@
-`hash-github-cache` *(since 1.7.0)* records the SHA-256 of each published binary artifact into your addon's `package.json`, so [install-from-cache](install‐from‐cache) can verify that a downloaded binary is exactly the one you published. It is the release-side companion to [save-to-github-cache](save‐to‐github‐cache) &mdash; it hashes the very assets that utility uploaded. See [Verifying artifacts](Verifying-artifacts) for the concept and the threat it addresses.
+`hash-github-cache` _(since 1.7.0)_ records the SHA-256 of each published binary artifact into your addon's `package.json`, so [install-from-cache](install‐from‐cache) can verify that a downloaded binary is exactly the one you published. It is the release-side companion to [save-to-github-cache](save‐to‐github‐cache) &mdash; it hashes the very assets that utility uploaded. See [Verifying artifacts](Verifying-artifacts) for the concept and the threat it addresses.
 
 Like the other two utilities it has no dependencies (`node:crypto` does the hashing).
 
@@ -60,21 +60,21 @@ For each artifact it recovers the slot from the file name (`${prefix}${platform}
 
 Exactly one of `--write` / `--check` is required.
 
-* `--write` &mdash; compute the bag and write (or refresh) `artifactHashes` in `package.json`.
-* `--check` &mdash; compute the bag and compare it to `package.json`. Exits non-zero with a per-slot diff (`missing:` / `mismatch:` / `stale:`) if it differs; useful as a publish guard, in CI, and as a post-publish monitor.
-* `--from-release [tag]` &mdash; hash the assets attached to a GitHub release. This is the **default source**. The tag defaults to the `package.json` `version`; pass a value to override. The repository is read from the `package.json` `github` / `repository.url` field, or from `GITHUB_REPOSITORY`.
-* `--from dir` &mdash; hash slot-named artifacts in a local directory instead of a release (for single-host builds or network-free CI).
-* `--prefix prefix` / `--suffix suffix` &mdash; artifact name decoration. Must match the [install](install‐from‐cache) and [save](save‐to‐github‐cache) sides.
-* `--package path` &mdash; the `package.json` to read and stamp. Default: `./package.json`.
+- `--write` &mdash; compute the bag and write (or refresh) `artifactHashes` in `package.json`.
+- `--check` &mdash; compute the bag and compare it to `package.json`. Exits non-zero with a per-slot diff (`missing:` / `mismatch:` / `stale:`) if it differs; useful as a publish guard, in CI, and as a post-publish monitor.
+- `--from-release [tag]` &mdash; hash the assets attached to a GitHub release. This is the **default source**. The tag defaults to the `package.json` `version`; pass a value to override. The repository is read from the `package.json` `github` / `repository.url` field, or from `GITHUB_REPOSITORY`.
+- `--from dir` &mdash; hash slot-named artifacts in a local directory instead of a release (for single-host builds or network-free CI).
+- `--prefix prefix` / `--suffix suffix` &mdash; artifact name decoration. Must match the [install](install‐from‐cache) and [save](save‐to‐github‐cache) sides.
+- `--package path` &mdash; the `package.json` to read and stamp. Default: `./package.json`.
 
 # Environment variables
 
-* `GITHUB_API_URL` &mdash; base URL of the GitHub REST API for `--from-release`. Default: `https://api.github.com`.
-* `GITHUB_TOKEN` / `PERSONAL_TOKEN` &mdash; used to read a **private** repository's release. Public repositories need no token. Authorization is dropped when a download follows a redirect to the asset CDN, so a token is never sent to a third-party host.
+- `GITHUB_API_URL` &mdash; base URL of the GitHub REST API for `--from-release`. Default: `https://api.github.com`.
+- `GITHUB_TOKEN` / `PERSONAL_TOKEN` &mdash; used to read a **private** repository's release. Public repositories need no token. Authorization is dropped when a download follows a redirect to the asset CDN, so a token is never sent to a third-party host.
 
 # Example
 
 A realistic setup lives in [uhop/node-re2](https://github.com/uhop/node-re2):
 
-* [package.json](https://github.com/uhop/node-re2/blob/master/package.json) wires the `prepublishOnly` hook and carries the `artifactHashes` bag.
-* [build.yml](https://github.com/uhop/node-re2/blob/master/.github/workflows/build.yml) builds and uploads the per-platform binaries the bag is computed from.
+- [package.json](https://github.com/uhop/node-re2/blob/master/package.json) wires the `prepublishOnly` hook and carries the `artifactHashes` bag.
+- [build.yml](https://github.com/uhop/node-re2/blob/master/.github/workflows/build.yml) builds and uploads the per-platform binaries the bag is computed from.
