@@ -51,7 +51,7 @@ When a project, which uses `install-artifact-from-github`, is being installed, i
 - `DEVELOPMENT_SHOW_VERIFICATION_RESULTS` &mdash; if it is non-empty, it shows the verification output.
   Otherwise, the output is suppressed to avoid scaring unsuspecting users with possible errors.
   It is useful for development and testing.
-- `DOWNLOAD_HOST` &mdash; if set, its value is used instead of `https://github.com`.
+- `DOWNLOAD_HOST` &mdash; if set, its value is used instead of the addon's own host (its `repository.url`, or `https://github.com` when that names none).
 - _(Since 1.3.0)_ `DOWNLOAD_SKIP_PATH` &mdash; if set to a non-empty value, it allows to skip a project-specific part of path. See below for more details.
 - _(Since 1.3.0)_ `DOWNLOAD_SKIP_VER` &mdash; if set to a non-empty value, it allows to skip a version-specific part of path. See below for more details.
 - _(Since 1.5.0)_ `DOWNLOAD_AGENT` &mdash; path to a JS module whose default export is an `http.Agent` instance. Used as the `agent` option for every download. Useful for routing through corporate HTTP/HTTPS/SOCKS proxies. The variable name can be overridden with `--agent-var` (see below) for project-specific isolation. See [Using a proxy](./Using-a-proxy) for details and examples.
@@ -121,7 +121,7 @@ The `abiSlot` is either `napi-v${level}` _(since 1.6.0, when `--napi`/`DOWNLOAD_
 
 Where:
 
-- `host` is a hostname with an optional path prefix. See above `--host` and `--host-var` for more details.
+- `host` is a hostname with an optional path prefix. It defaults to the host in the addon's `repository.url`, or `https://github.com` when that is a shorthand. See above `--host` and `--host-var` for more details.
 - `user` is a repository user name. It is deduced from `package.json`.
 - `repo` is a repository name. It is deduced from `package.json`.
 - `tag` is a tag that triggered the build. It is deduced from `package.json`.

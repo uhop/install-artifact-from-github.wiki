@@ -1,5 +1,13 @@
 The full release history of `install-artifact-from-github`. The [README](https://github.com/uhop/install-artifact-from-github#release-history) shows the recent releases only.
 
+# 1.8.0 (2026-08-18)
+
+**Fixed: downloads misdirected under GitHub Enterprise Actions.** `install-from-cache` had been treating `GITHUB_SERVER_URL` as a default download host. GitHub Actions sets that variable to the instance _running the workflow_, not to the host of a dependency's artifacts, so on GitHub Enterprise Cloud with data residency every public addon's download was aimed at the enterprise domain and fell through to a source build. Workflows cannot override reserved `GITHUB_*` variables, so there was no fix from the consumer side. The variable is no longer consulted. Thx, [Jack Myers](https://github.com/JackMyers001).
+
+**The release host now comes from the addon's own `repository.url`.** When that field is a full URL, its host names where the addon publishes &mdash; so an addon hosted on a GitHub Enterprise instance downloads _and_ verifies against its own instance, which the old hardcoded `github.com` parse could not do at all. The `owner/repo` and `github:owner/repo` shorthands, and anything unparseable, still fall back to `https://github.com`. As a side effect `git+ssh://git@host/owner/repo.git` now parses, where the userinfo previously defeated the parser.
+
+**Integrity verification follows the URL, not the override.** A mirror was previously exempt from the `artifactHashes` check merely because `--host` / `DOWNLOAD_HOST` had been set. The gate is now the resolved URL: anything under the addon's own `<host>/<owner>/<repo>/releases/download/` is checked, and anything elsewhere &mdash; another host, or another path on the same host &mdash; is not. So a mirror pointed back at the release location to work around a rewritten host keeps its integrity check instead of silently losing it. See [Verifying artifacts](Verifying-artifacts).
+
 # 1.7.0 (2026-07-07)
 
 **Optional artifact integrity verification.** A new [hash-github-cache](hash‐github‐cache) utility records the SHA-256 of each published binary into the addon's `package.json` as an `artifactHashes` bag; [install-from-cache](install‐from‐cache) then verifies every download from the canonical GitHub source against that bag before writing it, and rebuilds from source on a mismatch. Because the bag ships in the immutable npm package, it defends against a post-publish swap of a mutable release asset &mdash; with no signing key, no extra network call, and no dependency. Opt-in per addon and source-scoped (mirrors are not checked). See [Verifying artifacts](Verifying-artifacts).

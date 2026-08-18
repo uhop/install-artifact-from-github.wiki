@@ -177,45 +177,53 @@
     {
       "id": 21,
       "page": "Release-notes",
-      "title": "1.7.0 (2026-07-07)",
-      "heading": "1.7.0 (2026-07-07)",
+      "title": "1.8.0 (2026-08-18)",
+      "heading": "1.8.0 (2026-08-18)",
       "anchor": "",
       "text": "The full release history of install-artifact-from-github. The README shows the recent releases only."
     },
     {
       "id": 22,
       "page": "Release-notes",
-      "title": "1.7.0 (2026-07-07)",
+      "title": "1.8.0 (2026-08-18)",
+      "heading": "1.8.0 (2026-08-18)",
+      "anchor": "180-2026-08-18",
+      "text": "Fixed: downloads misdirected under GitHub Enterprise Actions. install-from-cache had been treating GITHUBSERVERURL as a default download host. GitHub Actions sets that variable to the instance running the workflow, not to the host of a dependency's artifacts, so on GitHub Enterprise Cloud with data residency every public addon's download was aimed at the enterprise domain and fell through to a source build. Workflows cannot override reserved GITHUB variables, so there was no fix from the consumer side. The variable is no longer consulted. Thx, Jack Myers. The release host now comes from the addon's own repository.url. When that field is a full URL, its host names where the addon publishes — so an addon hosted on a GitHub Enterprise instance downloads and verifies against its own instance, which the old hardcoded github.com parse could not do at all. The owner/repo and github:owner/repo shorthands, and anything unparseable, still fall back to https://github.com. As a side effect git+ssh://git@host/owner/repo.git now parses, where the userinfo previously defeated the parser. Integrity verification follows the URL, not the override. A mirror was previously exempt from the artifactHashes check merely because --host / DOWNLOADHOST had been set. The gate is now the resolved URL: anything under the addon's own / / /releases/download/ is checked, and anything elsewhere — another host, or another path on the same host — is not. So a mirror pointed back at the release location to work around a rewritten host keeps its integrity check instead of silently losing it. See Verifying artifacts."
+    },
+    {
+      "id": 23,
+      "page": "Release-notes",
+      "title": "1.8.0 (2026-08-18)",
       "heading": "1.7.0 (2026-07-07)",
       "anchor": "170-2026-07-07",
       "text": "Optional artifact integrity verification. A new hash-github-cache utility records the SHA-256 of each published binary into the addon's package.json as an artifactHashes bag; install-from-cache then verifies every download from the canonical GitHub source against that bag before writing it, and rebuilds from source on a mismatch. Because the bag ships in the immutable npm package, it defends against a post-publish swap of a mutable release asset — with no signing key, no extra network call, and no dependency. Opt-in per addon and source-scoped (mirrors are not checked). See Verifying artifacts. Also added --force-build / --force-build-var / DOWNLOADFORCEBUILD to install-from-cache: a clearly-named way to skip the prebuilt download entirely and build from sources."
     },
     {
-      "id": 23,
+      "id": 24,
       "page": "Release-notes",
-      "title": "1.7.0 (2026-07-07)",
+      "title": "1.8.0 (2026-08-18)",
       "heading": "1.6.0 (2026-04-26)",
       "anchor": "160-2026-04-26",
       "text": "N-API support. Both utilities accept --napi level / --napi-var ENVVAR (default: DOWNLOADNAPI): when an N-API level is declared, the URL slot that normally encodes the Node ABI (process.versions.modules) becomes napi-v${level}, collapsing the per-Node-major build matrix to one binary per platform/arch. See Using N-API."
     },
     {
-      "id": 24,
+      "id": 25,
       "page": "Release-notes",
-      "title": "1.7.0 (2026-07-07)",
+      "title": "1.8.0 (2026-08-18)",
       "heading": "1.5.0 (2026-04-26)",
       "anchor": "150-2026-04-26",
       "text": "Optional proxy support for corporate / enterprise environments: --agent / --agent-var / DOWNLOADAGENT point at a module whose default export is an http.Agent — you bring your own proxy package, the helper stays zero-dependency. See Using a proxy. The package was converted to ESM, and the minimum supported Node is now 18 (engines.node: \">=18\")."
     },
     {
-      "id": 25,
+      "id": 26,
       "page": "Release-notes",
-      "title": "1.7.0 (2026-07-07)",
+      "title": "1.8.0 (2026-08-18)",
       "heading": "Earlier releases",
       "anchor": "earlier-releases",
       "text": "1.4.0 (2025-05-12) — added support for uncompressed artifacts and selective compression format (--format). 1.3.5 (2023-11-15) — propagated the previous timeout fix to the saving utility. 1.3.4 (2023-11-15) — minor fixes + a timeout fix: use a new default agent for GET. Thx, Laura Hausmann. 1.3.3 (2023-05-25) — minor refactor, added support for a personal token. 1.3.2 (2022-12-19) — added support for the 204 response and error logging. 1.3.1 (2022-06-12) — added a way to specify a custom build, thx Grisha Pushkov + a test. 1.3.0 (2021-12-26) — enhanced support for custom mirrors. 1.2.0 (2020-11-13) — support for NPM >= 7. 1.1.3 (2020-10-16) — technical release: updated docs. 1.1.2 (2020-10-16) — technical release: updated docs. 1.1.1 (2020-10-11) — numerous bugfixes to please the GitHub REST API. 1.1.0 (2020-10-11) — moved save-to-github here from a separate project, reduced 3rd-party dependencies. 1.0.2 (2020-07-15) — fixed a yarn-specific bug. 1.0.1 (2020-07-15) — fixed a bug in the environment variable parameter. 1.0.0 (2020-07-14) — initial release (extracted from node-re2)."
     },
     {
-      "id": 26,
+      "id": 27,
       "page": "Using-N-API",
       "title": "Quick start",
       "heading": "Quick start",
@@ -223,7 +231,7 @@
       "text": "N-API (also written as Node-API) is Node's stable C ABI for native addons. Unlike traditional V8/nan.js bindings, an N-API addon compiled against API level N loads on any runtime that supports level N or higher — without recompilation when Node bumps its major version. For binary distribution this is a major matrix collapse. Where a V8-based addon has to ship platform x arch x Node-ABI binaries (typically 30–40 per release), an N-API addon ships platform x arch x N-API-level (typically 6–10)."
     },
     {
-      "id": 27,
+      "id": 28,
       "page": "Using-N-API",
       "title": "Quick start",
       "heading": "Quick start",
@@ -231,7 +239,7 @@
       "text": "In your addon's package.json: { \"scripts\": { \"save-to-github\": \"save-to-github-cache --artifact build/Release/your-addon.node --napi 8\", \"install\": \"install-from-cache --artifact build/Release/your-addon.node --napi 8 || node-gyp rebuild\" } } The asset filename for --napi 8 is: ${prefix}${platform}-${arch}-napi-v8${suffix} For example: re2-linux-x64-napi-v8.node.br. When --napi is not specified, the bin falls back to the legacy ABI slot (process.versions.modules) — exactly as before. The two modes are mutually exclusive per build; pick one or the other in your package.json scripts."
     },
     {
-      "id": 28,
+      "id": 29,
       "page": "Using-N-API",
       "title": "Quick start",
       "heading": "Choosing an N-API level",
@@ -239,7 +247,7 @@
       "text": "Pick the lowest N-API level that has all the APIs your code uses. The lower you target, the wider the runtime support — and since N-API is forward-compatible, a binary targeting level 8 keeps working on any newer Node, Bun, or Deno that supports level 8 or higher. N-API level Minimum Node Notes ----------: ------------ ------------------------------------------------------------------------------ 1 8.6 MVP. Effectively unused today. 4 10.16 Buffer, threadsafe-functions. 6 14.0 BigInt, dates, accessors. 8 16.0 Object freezing, instanceof improvements. Sensible floor for new projects. 9 18.17 Symbol APIs, finalizer ordering. 10 22.0 Async cleanup hooks, latest property descriptors. (Always check Node's official version matrix — it's authoritative; this table is a quick reference.) If you're not sure, 8 is a safe default. It's been around since Node 16, gets you everything most addons need, and Node 16 itself has been EOL since 2023, so anyone running supported Node already has it."
     },
     {
-      "id": 29,
+      "id": 30,
       "page": "Using-N-API",
       "title": "Quick start",
       "heading": "Runtime support",
@@ -247,7 +255,7 @@
       "text": "Runtime N-API support Notes ------------- ----------------- --------------------------------------------------------------------------------------------------------------- Node 18+ Full Recommended target; what this package's engines.node requires. Bun 1.0+ Full Reads process.versions.napi; identical asset paths work. Deno 2.0+ Best-effort Deno's N-API is reasonably stable but evolving. Identical asset paths should work; report issues if they don't. Electron Use prebuildify This package doesn't yet emit Electron-specific filenames. File an issue if you need it. The downloader itself doesn't gate on runtime — it sniffs process.platform / process.arch, downloads the matching napi-v${level} asset, and lets the addon's own load path do whatever runtime check it needs. If the running Node/Bun/Deno doesn't support the declared N-API level, the binary fails to load → verify-build fails → the install falls through to npm run rebuild (which will likely also fail with a useful compiler-side error). That's the intended behavior — the same fallback chain that's been in place since 1.0."
     },
     {
-      "id": 30,
+      "id": 31,
       "page": "Using-N-API",
       "title": "Quick start",
       "heading": "Configuration",
@@ -255,7 +263,7 @@
       "text": "Following the same convention as --host / --host-var / DOWNLOADHOST: Direct Env var (default name) Env var (custom name) ------- ---------- ---------------------- ------------------------------------------- install --napi 8 DOWNLOADNAPI=8 --napi-var MYPKGNAPI then MYPKGNAPI=8 save --napi 8 DOWNLOADNAPI=8 --napi-var MYPKGNAPI then MYPKGNAPI=8 Precedence (highest first): --napi flag Env var named by --napi-var DOWNLOADNAPI env var (default fallback) npmconfigplatformnapi (advanced; see \"Cross-builds\" below) Nothing → fall back to legacy ABI slot For libraries published to npm, prefer --napi-var YOURPKGNAPI so consumers can override per-package without colliding with DOWNLOADNAPI for other addons in the same nodemodules. This mirrors the existing --host-var / --skip-path-var / --skip-ver-var / --agent-var convention."
     },
     {
-      "id": 31,
+      "id": 32,
       "page": "Using-N-API",
       "title": "Quick start",
       "heading": "Cross-builds (advanced, discouraged)",
@@ -263,7 +271,7 @@
       "text": "install-from-cache sniffs platform/arch from the running runtime. If you're trying to populate a nodemodules for a different target than the build machine (e.g., building a multi-arch Docker image with layers), the existing npmconfigplatform / npmconfigplatformarch overrides apply — and npmconfigplatformnapi is the N-API-mode equivalent. In practice this is fragile (the addon's verify-build won't be able to test the foreign binary) and usually means you should be doing a real per-platform CI build instead. We document the override for symmetry; we don't recommend it."
     },
     {
-      "id": 32,
+      "id": 33,
       "page": "Using-N-API",
       "title": "Quick start",
       "heading": "CI: building the matrix",
@@ -271,7 +279,7 @@
       "text": "A typical N-API build matrix in .github/workflows/build.yml: strategy: matrix: include: - {os: ubuntu-latest, target: linux-x64} - {os: ubuntu-latest, target: linux-arm64, cross: true} - {os: macos-latest, target: darwin-x64} - {os: macos-latest, target: darwin-arm64} - {os: windows-latest, target: win32-x64} steps: uses: actions/checkout@v6 uses: actions/setup-node@v6 with: node-version: 24 run: npm ci run: npm run rebuild # builds your-addon.node for the runner's platform run: npm run save-to-github # uploads with --napi 8 -> linux-x64-napi-v8.node.{br,gz} env: GITHUBTOKEN: ${{secrets.GITHUBTOKEN}} For musl Linux (Alpine), add a separate job using a musl-based container: name: Build linux-musl runs-on: ubuntu-latest container: node:24-alpine steps: [...] The bin auto-detects musl via getconf / ldd and tags the asset name accordingly (linux-musl-x64-napi-v8.node.br)."
     },
     {
-      "id": 33,
+      "id": 34,
       "page": "Using-N-API",
       "title": "Quick start",
       "heading": "See also",
@@ -279,7 +287,7 @@
       "text": "install‐from‐cache — the install bin's full reference, including all flags and env vars. save‐to‐github‐cache — the upload bin's reference. Node-API documentation — official spec. node-addon-api — recommended C++ wrapper for writing N-API addons."
     },
     {
-      "id": 34,
+      "id": 35,
       "page": "Using-a-proxy",
       "title": "Why opt-in?",
       "heading": "Why opt-in?",
@@ -287,7 +295,7 @@
       "text": "Some users — typically in corporate / enterprise environments — sit behind an HTTP, HTTPS, or SOCKS proxy and need install-from-cache to route asset downloads through it. This page explains how."
     },
     {
-      "id": 35,
+      "id": 36,
       "page": "Using-a-proxy",
       "title": "Why opt-in?",
       "heading": "Why opt-in?",
@@ -295,7 +303,7 @@
       "text": "This package has a strict zero-runtime-dependency policy. Every npm install of every consumer (currently >1M/week for node-re2 alone) downloads exactly: bin/, package.json, README.md, LICENSE. Nothing else. Bundling a proxy package would force a 25-package transitive tree on the 99% of users who don't need a proxy, just to serve the 1% who do. So the rule is simple: you bring your own agent. This package keeps zero deps; you pick whichever proxy package fits your environment, install it in your own project, and tell us where to find it."
     },
     {
-      "id": 36,
+      "id": 37,
       "page": "Using-a-proxy",
       "title": "Why opt-in?",
       "heading": "How it works",
@@ -303,7 +311,7 @@
       "text": "Point install-from-cache at a JavaScript module whose default export is an http.Agent instance (or anything compatible with the agent option of http.request). The bin dynamically import()s the module and uses that default export as the agent for every download. There are three ways to specify the path, in order of precedence: --agent CLI flag — direct path, wins over everything else. --agent-var CLI flag — name of an environment variable to read the path from. Used by libraries that want a project-specific env var (e.g. RE2DOWNLOADAGENT) so multiple addons in the same environment don't collide. DOWNLOADAGENT environment variable — the default fallback, used if neither flag is set. If none of these resolve to a path, nothing changes — connections are direct, exactly like before. If a path is specified but the module fails to load (typo, missing dep, syntax error), install-from-cache prints a warning to stderr and falls back to direct connections. It does not abort. This is by design: a misconfigured proxy shouldn't break installs that would otherwise succeed. Library authors: if your package's install script invokes install-from-cache, prefer passing --agent-var YOURPACKAGEDOWNLOADAGENT so consumers of your library can configure a proxy that applies only to your package, without affecting other addons that also use install-artifact-from-github. This mirrors how the existing --host-var / --skip-path-var / --skip-ver-var flags namespace DOWNLOADHOST / DOWNLOADSKIPPATH / DOWNLOADSKIPVER. See the install-from-cache reference for the full set of -var flags."
     },
     {
-      "id": 37,
+      "id": 38,
       "page": "Using-a-proxy",
       "title": "Why opt-in?",
       "heading": "Quick start",
@@ -311,7 +319,7 @@
       "text": "Quick start"
     },
     {
-      "id": 38,
+      "id": 39,
       "page": "Using-a-proxy",
       "title": "Why opt-in?",
       "heading": "For end users (one-off install)",
@@ -319,7 +327,7 @@
       "text": "DOWNLOADAGENT=./proxy-agent.js npm install"
     },
     {
-      "id": 39,
+      "id": 40,
       "page": "Using-a-proxy",
       "title": "Why opt-in?",
       "heading": "For library authors (recommended)",
@@ -327,7 +335,7 @@
       "text": "In your library's package.json, namespace the env var so consumers don't have to opt into a global DOWNLOADAGENT that affects every other addon on their machine: { \"scripts\": { \"install\": \"install-from-cache --artifact build/Release/your-addon.node --agent-var YOURPKGDOWNLOADAGENT\" } } Now consumers run: YOURPKGDOWNLOADAGENT=./proxy-agent.js npm install your-pkg …and the proxy applies only to your package. This matches the existing convention for --host-var / --skip-path-var / --skip-ver-var."
     },
     {
-      "id": 40,
+      "id": 41,
       "page": "Using-a-proxy",
       "title": "Why opt-in?",
       "heading": "The agent thunk",
@@ -335,7 +343,7 @@
       "text": "Whichever flag the project uses, the module it points at looks the same. For proxy-agent: // proxy-agent.js (in the consumer's project) import {ProxyAgent} from 'proxy-agent'; export default new ProxyAgent(); The consumer adds proxy-agent (or whichever package they prefer) to their own package.json dependencies. install-artifact-from-github itself stays zero-dep. If the consumer's project is CommonJS, use .cjs: // proxy-agent.cjs const {ProxyAgent} = require('proxy-agent'); module.exports = new ProxyAgent();"
     },
     {
-      "id": 41,
+      "id": 42,
       "page": "Using-a-proxy",
       "title": "Why opt-in?",
       "heading": "Selecting a proxy package",
@@ -343,7 +351,7 @@
       "text": "Most users do not need the full proxy-agent. Here are the realistic choices: Package Weekly downloads Transitive deps Covers When to choose ---------------------------------------------------------------------- --------------------- --------------- --------------------------------------- --------------------------------------------------------------------------------------------------------------- proxy-agent 27M 25 HTTP, HTTPS-CONNECT, SOCKS, PAC scripts You don't know which protocol the proxy uses, or your environment uses PAC scripts https-proxy-agent 163M 2 HTTPS through HTTP CONNECT The 95% case: your corporate proxy is http://proxy.corp:8080 and you're downloading from https://github.com http-proxy-agent 114M 2 HTTP through HTTP proxy You're using DOWNLOADHOST over plain HTTP through a proxy (rare) socks-proxy-agent high small SOCKS4/5 You explicitly need SOCKS undici EnvHttpProxyAgent bundled with Node 18+ 0 (built-in) HTTPS-CONNECT with env-var routing You want zero deps; Node already ships undici All four -proxy-agent packages share the same author (Nathan Rajlich, also author of node-gyp) and live in the TooTallNate/proxy-agents monorepo. Default recommendation: https-proxy-agent if you know your corporate proxy is HTTP-CONNECT (it almost certainly is). Smaller, faster install, fewer transitive deps to audit."
     },
     {
-      "id": 42,
+      "id": 43,
       "page": "Using-a-proxy",
       "title": "Why opt-in?",
       "heading": "Examples",
@@ -351,7 +359,7 @@
       "text": "Examples"
     },
     {
-      "id": 43,
+      "id": 44,
       "page": "Using-a-proxy",
       "title": "Why opt-in?",
       "heading": "https-proxy-agent (lightest, recommended)",
@@ -359,7 +367,7 @@
       "text": "{ \"dependencies\": { \"https-proxy-agent\": \"^9\" } } // proxy-agent.js import {HttpsProxyAgent} from 'https-proxy-agent'; const proxyUrl = process.env.HTTPSPROXY || process.env.httpsproxy; export default proxyUrl ? new HttpsProxyAgent(proxyUrl) : false; Note that https-proxy-agent does not read env vars itself — you wire that up in the thunk. The false fallback means \"no proxy, use the default agent.\""
     },
     {
-      "id": 44,
+      "id": 45,
       "page": "Using-a-proxy",
       "title": "Why opt-in?",
       "heading": "proxy-agent (kitchen sink)",
@@ -367,7 +375,7 @@
       "text": "See \"Quick start\" above. Reads env vars, picks protocol automatically, supports PAC."
     },
     {
-      "id": 45,
+      "id": 46,
       "page": "Using-a-proxy",
       "title": "Why opt-in?",
       "heading": "undici.EnvHttpProxyAgent (zero external deps)",
@@ -375,7 +383,7 @@
       "text": "Available in Node 18+ via the bundled undici. Reads HTTPPROXY / HTTPSPROXY / NOPROXY automatically. // proxy-agent.js import {EnvHttpProxyAgent} from 'undici'; export default new EnvHttpProxyAgent(); Caveat: undici's agents are designed for undici.fetch() and undici.request(). They implement the Dispatcher interface, not the legacy http.Agent interface that install-from-cache uses. Confirm compatibility for your Node version before relying on this."
     },
     {
-      "id": 46,
+      "id": 47,
       "page": "Using-a-proxy",
       "title": "Why opt-in?",
       "heading": "A custom / internal agent",
@@ -383,7 +391,7 @@
       "text": "If your organization has its own proxy package, just default-export an instance: // proxy-agent.js import {OurInternalAgent} from '@acme/proxy'; export default new OurInternalAgent({ proxy: process.env.ACMEPROXY, trust: '/etc/acme/ca-bundle.pem' });"
     },
     {
-      "id": 47,
+      "id": 48,
       "page": "Using-a-proxy",
       "title": "Why opt-in?",
       "heading": "Configuring the agent path",
@@ -391,7 +399,7 @@
       "text": "The path can be supplied three ways. Earlier wins."
     },
     {
-      "id": 48,
+      "id": 49,
       "page": "Using-a-proxy",
       "title": "Why opt-in?",
       "heading": "1. --agent <path> CLI flag",
@@ -399,7 +407,7 @@
       "text": "\"install\": \"install-from-cache --artifact build/Release/foo.node --agent ./proxy-agent.js\" Hard-codes the path in the project. Useful when the proxy thunk is checked into the consuming repo and shouldn't be configurable per-environment."
     },
     {
-      "id": 49,
+      "id": 50,
       "page": "Using-a-proxy",
       "title": "Why opt-in?",
       "heading": "2. --agent-var <ENVVAR> CLI flag (recommended for libraries)",
@@ -407,7 +415,7 @@
       "text": "\"install\": \"install-from-cache --artifact build/Release/foo.node --agent-var RE2DOWNLOADAGENT\" The library declares the env-var name; consumers set the var: RE2DOWNLOADAGENT=./re2-proxy.js npm install Project-specific names prevent collisions when several addons coexist in the same nodemodules."
     },
     {
-      "id": 50,
+      "id": 51,
       "page": "Using-a-proxy",
       "title": "Why opt-in?",
       "heading": "3. DOWNLOAD_AGENT environment variable (default fallback)",
@@ -415,7 +423,7 @@
       "text": "export DOWNLOADAGENT=\"$HOME/proxy-agent.js\" Applies to every project on the machine that uses install-from-cache and doesn't override the env-var name. Best for personal developer setups when the same proxy applies to everything."
     },
     {
-      "id": 51,
+      "id": 52,
       "page": "Using-a-proxy",
       "title": "Why opt-in?",
       "heading": "Troubleshooting",
@@ -423,7 +431,7 @@
       "text": "\"Failed to load download agent\" — the path is wrong, the file has a syntax error, or a package referenced inside it isn't installed. Check the stderr message; the install will continue without a proxy. Module path resolution. Path inputs (CLI or env) accept a filesystem path (relative or absolute). Resolved against process.cwd() (which is your project root when invoked via npm install). For a bare package name, prefix with ./nodemodules/ /... or write a local thunk that imports it. The agent doesn't support HTTPS. install-from-cache makes both HTTPS (the GitHub default) and HTTP requests (when DOWNLOADHOST overrides to plain HTTP). The agent must handle whichever scheme your downloads use. proxy-agent and EnvHttpProxyAgent handle both; https-proxy-agent handles HTTPS only; http-proxy-agent handles HTTP only. CONNECT auth. Most agents accept credentials via the URL: http://user:pass@proxy.corp:8080. Embed them in HTTPSPROXY and the agent forwards Proxy-Authorization automatically. Self-signed certs on the proxy. Set NODEEXTRACACERTS=/path/to/ca-bundle.pem in your environment. This is a Node-level setting and applies regardless of which agent you use."
     },
     {
-      "id": 52,
+      "id": 53,
       "page": "Using-a-proxy",
       "title": "Why opt-in?",
       "heading": "See also",
@@ -431,7 +439,7 @@
       "text": "install‐from‐cache — the install-from-cache reference, including all environment variables. Making a local mirror — alternative for environments where outbound traffic to github.com is blocked entirely."
     },
     {
-      "id": 53,
+      "id": 54,
       "page": "Verifying-artifacts",
       "title": "The problem it solves",
       "heading": "The problem it solves",
@@ -439,7 +447,7 @@
       "text": "(Since 1.7.0) install-from-cache can verify that a downloaded binary is byte-for-byte the one you published, and rebuild from source if it is not. This closes the gap where a network-downloaded artifact is written and loaded with no integrity check. The feature is opt-in per addon, adds no dependency, and never weakens the fall-back-to-source guarantee."
     },
     {
-      "id": 54,
+      "id": 55,
       "page": "Verifying-artifacts",
       "title": "The problem it solves",
       "heading": "The problem it solves",
@@ -447,7 +455,7 @@
       "text": "A GitHub release asset is mutable: a maintainer (or anyone who compromises the account) can replace the binary attached to an already-published release without cutting a new version. Your addon's npm package, by contrast, is immutable: a published version can never change. So the trick is to record what the binary should be inside the immutable npm package, where an attacker who can swap the mutable release asset cannot also rewrite the expectation. That record is a hash bag: an artifactHashes object in your addon's package.json mapping each platform slot to the SHA-256 of its binary. { \"artifactHashes\": { \"linux-x64-137\": \"sha256:9e68bb76...\", \"darwin-arm64-137\": \"sha256:fe4fe40a...\" } } At install time, install-from-cache downloads the binary, computes its SHA-256, and compares it to the bag entry for the running platform before writing the file. A swapped binary no longer matches the hash your immutable package recorded, so it is rejected and the install falls through to npm run rebuild. This needs no signing key, no transparency-log service, and no extra network request — the expectation ships with the package the user already downloaded from npm, and the check is a node:crypto SHA-256."
     },
     {
-      "id": 55,
+      "id": 56,
       "page": "Verifying-artifacts",
       "title": "The problem it solves",
       "heading": "Setting it up",
@@ -455,15 +463,15 @@
       "text": "The hashes are produced by hash-github-cache, typically from a prepublishOnly hook so a plain npm publish stamps a fresh bag into the packed tarball: { \"scripts\": { \"install\": \"install-from-cache --artifact build/Release/ABC.node\", \"save-to-github\": \"save-to-github-cache --artifact build/Release/ABC.node\", \"prepublishOnly\": \"hash-github-cache --write\", \"rebuild\": \"node-gyp rebuild\" } } Your release order becomes: tag → CI builds every platform → save-to-github-cache uploads the assets → npm publish (which runs hash-github-cache --write, hashing the freshly-uploaded release and stamping the bag). Commit the stamped package.json afterward. See Hash GitHub cache for the utility's flags, the two-step alternative, and post-publish monitoring. No change is needed on the install-from-cache side — verification switches on automatically for any addon whose package.json carries an artifactHashes bag."
     },
     {
-      "id": 56,
+      "id": 57,
       "page": "Verifying-artifacts",
       "title": "The problem it solves",
       "heading": "What gets checked, and what does not",
       "anchor": "what-gets-checked-and-what-does-not",
-      "text": "Canonical GitHub source, hash matches the artifact is written and used. Canonical GitHub source, hash mismatches, or the bag has no entry for this platform the artifact is rejected and the install builds from source. The check is strict: because a complete bag lists every binary you published, a downloaded binary that is not in the bag is treated as something that should not exist. A custom mirror (--host / --host-var / DOWNLOADHOST) not checked. A curated mirror deliberately serves the deployer's own build, whose bytes need not match your upstream hashes; the mirror is that deployer's trust root. See Making a local mirror. No artifactHashes in package.json nothing is checked; the installer behaves exactly as it did before (the feature is fully backward-compatible). \"Canonical GitHub source\" means the default host — GITHUBSERVERURL (set automatically in GitHub Actions, and usable by GitHub Enterprise) or https://github.com — with no mirror override. The hash is computed over the decompressed binary, so a mirror that recompresses the same binary into a different wire format does not spuriously fail."
+      "text": "Canonical GitHub source, hash matches the artifact is written and used. Canonical GitHub source, hash mismatches, or the bag has no entry for this platform the artifact is rejected and the install builds from source. The check is strict: because a complete bag lists every binary you published, a downloaded binary that is not in the bag is treated as something that should not exist. A custom mirror (--host / --host-var / DOWNLOADHOST) resolving away from your release location not checked. A curated mirror deliberately serves the deployer's own build, whose bytes need not match your upstream hashes; the mirror is that deployer's trust root. See Making a local mirror. A custom mirror resolving back onto your release location checked, exactly as if no override had been set. Setting DOWNLOADHOST=https://github.com to work around an environment that rewrites the host costs you nothing. No artifactHashes in package.json nothing is checked; the installer behaves exactly as it did before (the feature is fully backward-compatible). \"Canonical GitHub source\" means the download URL resolved to somewhere under / / /releases/download/ — your addon’s own release location, taken from its package.json. The host comes from your repository.url when that is a full URL, so an addon hosted on a GitHub Enterprise instance is verified against its own instance; the owner/repo shorthand falls back to https://github.com. That is what you get when you set no mirror, and equally what a --host / DOWNLOADHOST mirror resolving back onto that prefix gets you, so such a mirror keeps its check. What switches the check off is the bytes coming from somewhere else — another host, or another path on github.com — not the override being present: the hashes attest to what the author published at that one location. The hash is computed over the decompressed binary, so a mirror that recompresses the same binary into a different wire format does not spuriously fail."
     },
     {
-      "id": 57,
+      "id": 58,
       "page": "Verifying-artifacts",
       "title": "The problem it solves",
       "heading": "Opting out of downloads entirely",
@@ -471,7 +479,7 @@
       "text": "The strongest choice a consumer can make is to not download at all — build from source, trusting only npm plus the local toolchain. Set the environment variable when installing: DOWNLOADFORCEBUILD=1 npm install DOWNLOADFORCEBUILD (or the --force-build flag, which an addon author can wire into the install script; the variable name is overridable with --force-build-var) skips the prebuilt download completely and runs npm run rebuild. Nothing is fetched, so there is nothing to verify."
     },
     {
-      "id": 58,
+      "id": 59,
       "page": "Verifying-artifacts",
       "title": "The problem it solves",
       "heading": "What it does not defend against",
@@ -479,7 +487,7 @@
       "text": "Integrity verification proves a download matches what you published; it cannot defend against a compromise of the publish itself. If your npm account is compromised and a new malicious version is published, that version carries its own (malicious) bag — but that is a new, immutable, opt-in release, not a silent swap of an old one. Protect the publish path with npm two-factor authentication."
     },
     {
-      "id": 59,
+      "id": 60,
       "page": "Why???",
       "title": "Reasons",
       "heading": "Reasons",
@@ -487,7 +495,7 @@
       "text": "There are bazillions of helpers, which help to precompile artifacts and use them later on the user's computer. Unfortunately, they didn't fit my needs: Frequently they are huge projects with a lot of dependencies that take care of many things automatically. I want to avoid the dependency hell. Usually, they require to set up some file hosting with secure uploads and downloads. This is an extra dependency, which I should maintain and pay for. I want to be sure that my users are secure. I cannot review mounds of third-party code on every release. The inherent complexity (dependencies, a file service) makes the whole system too fragile, and prone to security glitches. That's why I arrogantly decided that I can do better. The project is essentially three one-file utilities. install-from-cache is less than 250 lines. save-to-github-cache is less than 150 lines. Both files can be easily inspected to make sure there is no funny business or bugs. Both projects have no dependencies. You can literally copy utilities to your project if you want. It uses GitHub releases to save and serve files. It is free (at least now). It uses a geographically distributed CDN. It is easy to mirror a release (it is just some files!) and serve it locally. Unobtrusive security is implemented by GitHub Actions. save-to-github-cache is automatically supplied with a secure token, so no need to mess with any settings. It just works. For public repositories, actions are free (as of now). For private ones, the free tier includes 2,000 free minutes per month, which is enough for many projects. Nowadays, when brotli compression is wildly supported and comes included with Node (since version 10) we can use it to reduce the sizes of stored artifacts. It irks me that almost nobody does it! Smaller size faster downloads! It is especially important for popular packages. save-to-github-cache uploads two versions of an artifact: br and gz. Both use the best compression parameters. If an underlying Node does not support brotli, it is skipped. - install-from-cache skips its download. - save-to-github-cache does not produce nor upload it. install-from-cache checks a gz version if a br version was not available."
     },
     {
-      "id": 60,
+      "id": 61,
       "page": "Why???",
       "title": "Reasons",
       "heading": "Workflow",
@@ -495,7 +503,7 @@
       "text": "My workflow is usually like that: Development: Modify code commit repeat the cycle. In the background I have automatic tests running on every commit. Release: I make sure that a version is properly bumped and the README is updated. I tag the release: - git tag 2.0.1 - git push --tags I publish it: - npm publish Now I can sit back and relax watching how irate users complain about bugs in the new release. ;-) With this project, I have a GitHub action for creating a release, which runs on tagging it. It was a minimally invasive procedure."
     },
     {
-      "id": 61,
+      "id": 62,
       "page": "Why???",
       "title": "Reasons",
       "heading": "What if?",
@@ -503,7 +511,7 @@
       "text": "What if something bad happens? A network is down, you generated a wrong unusable artifact, which is linked against the wrong libraries? No problem. We can afford a false positive. The downloaded artifact is checked, and if it doesn't work properly, it is discarded, and a new one is built locally from sources. What if my platform is a relatively exotic one? What if you don't have an artifact for my specific platform, architecture, Node ABI? In this case, it will be built from scratch. So in the worse case, we have 1-2 extra HTTP requests, downloading an artifact, unpacking, and checking. Usually, it is much faster than building. The upside is that we save users' resources, including time, in most cases."
     },
     {
-      "id": 62,
+      "id": 63,
       "page": "hash‐github‐cache",
       "title": "How to use",
       "heading": "How to use",
@@ -511,7 +519,7 @@
       "text": "hash-github-cache (since 1.7.0) records the SHA-256 of each published binary artifact into your addon's package.json, so install-from-cache can verify that a downloaded binary is exactly the one you published. It is the release-side companion to save-to-github-cache — it hashes the very assets that utility uploaded. See Verifying artifacts for the concept and the threat it addresses. Like the other two utilities it has no dependencies (node:crypto does the hashing)."
     },
     {
-      "id": 63,
+      "id": 64,
       "page": "hash‐github‐cache",
       "title": "How to use",
       "heading": "How to use",
@@ -519,7 +527,7 @@
       "text": "Add a single prepublishOnly hook to your addon's package.json: { \"scripts\": { \"prepublishOnly\": \"hash-github-cache --write\" } } Now a plain npm publish — run after the release's binaries have been built and uploaded — hashes the release assets, stamps an artifactHashes map into package.json, and packs the updated file. Because the write happens on every publish, the bag can never go stale; if the release is missing or incomplete for the version being published, the command fails and aborts the publish rather than shipping a partial bag. The stamped package.json is left in your working tree — commit it after the release."
     },
     {
-      "id": 64,
+      "id": 65,
       "page": "hash‐github‐cache",
       "title": "How to use",
       "heading": "An explicit alternative",
@@ -527,7 +535,7 @@
       "text": "If you would rather not have package.json machine-edited during npm publish, generate and publish in two steps and keep the hook as a guard: { \"scripts\": { \"release\": \"hash-github-cache --write && npm publish\", \"prepublishOnly\": \"hash-github-cache --check\" } } npm run release writes the bag, then publishes; --check fails a bare npm publish whose bag is stale, missing, or wrong."
     },
     {
-      "id": 65,
+      "id": 66,
       "page": "hash‐github‐cache",
       "title": "How to use",
       "heading": "Monitoring after publish",
@@ -535,7 +543,7 @@
       "text": "The same --check mode doubles as a tamper monitor. Run it any time against the live release: hash-github-cache --check --from-release 1.2.3 It re-hashes the release's assets and fails if any of them no longer matches the hash bag your published package recorded — i.e. if an asset was swapped after publish."
     },
     {
-      "id": 66,
+      "id": 67,
       "page": "hash‐github‐cache",
       "title": "How to use",
       "heading": "What it produces",
@@ -543,7 +551,7 @@
       "text": "For each artifact it recovers the slot from the file name (${prefix}${platform}-${arch}-${abiSlot}${suffix}, minus any .br / .gz), decompresses it, and records sha256: of the resulting binary. One entry per slot — all compression formats of a slot decode to the same bytes. The result is written to package.json as: { \"artifactHashes\": { \"darwin-arm64-137\": \"sha256:fe4fe40a...\", \"linux-x64-137\": \"sha256:9e68bb76...\" } }"
     },
     {
-      "id": 67,
+      "id": 68,
       "page": "hash‐github‐cache",
       "title": "How to use",
       "heading": "Command-line parameters",
@@ -551,7 +559,7 @@
       "text": "Exactly one of --write / --check is required. --write — compute the bag and write (or refresh) artifactHashes in package.json. --check — compute the bag and compare it to package.json. Exits non-zero with a per-slot diff (missing: / mismatch: / stale:) if it differs; useful as a publish guard, in CI, and as a post-publish monitor. --from-release [tag] — hash the assets attached to a GitHub release. This is the default source. The tag defaults to the package.json version; pass a value to override. The repository is read from the package.json github / repository.url field, or from GITHUBREPOSITORY. --from dir — hash slot-named artifacts in a local directory instead of a release (for single-host builds or network-free CI). --prefix prefix / --suffix suffix — artifact name decoration. Must match the install and save sides. --package path — the package.json to read and stamp. Default: ./package.json."
     },
     {
-      "id": 68,
+      "id": 69,
       "page": "hash‐github‐cache",
       "title": "How to use",
       "heading": "Environment variables",
@@ -559,7 +567,7 @@
       "text": "GITHUBAPIURL — base URL of the GitHub REST API for --from-release. Default: https://api.github.com. GITHUBTOKEN / PERSONALTOKEN — used to read a private repository's release. Public repositories need no token. Authorization is dropped when a download follows a redirect to the asset CDN, so a token is never sent to a third-party host."
     },
     {
-      "id": 69,
+      "id": 70,
       "page": "hash‐github‐cache",
       "title": "How to use",
       "heading": "Example",
@@ -567,7 +575,7 @@
       "text": "A realistic setup lives in uhop/node-re2: package.json wires the prepublishOnly hook and carries the artifactHashes bag. build.yml builds and uploads the per-platform binaries the bag is computed from."
     },
     {
-      "id": 70,
+      "id": 71,
       "page": "install‐from‐cache",
       "title": "How to use",
       "heading": "How to use",
@@ -575,31 +583,31 @@
       "text": "install-from-cache retrieves a previously saved artifact, optionally verifies its integrity, tests if it works properly, and rebuilds a project from sources in the case of failure."
     },
     {
-      "id": 71,
+      "id": 72,
       "page": "install‐from‐cache",
       "title": "How to use",
       "heading": "How to use",
       "anchor": "how-to-use",
-      "text": "In your package.json (pseudo-code with comments): { // your custom package.json stuff // ... \"scripts\": { // your scripts go here // ... // saves an artifact \"save-to-github\": \"save-to-github-cache --artifact build/Release/ABC.node\", // installs using pre-created artifacts \"install\": \"install-from-cache --artifact build/Release/ABC.node\", // used by \"install\" to test the artifact \"verify-build\": \"node scripts/verify-build.js\" // used by \"install\" to rebuild from sources \"rebuild\": \"node-gyp rebuild\" } } When a project, which uses install-artifact-from-github, is being installed, it does the following actions: Acquiring an artifact from the cache (an appropriate GitHub release). If the environment variable DEVELOPMENTSKIPGETTINGASSET is set to a non-empty value it builds from sources. If the file .development is present in the project folder it builds from sources. (Since 1.7.0) If a forced build is requested (--force-build, or DOWNLOADFORCEBUILD / --force-build-var) it builds from sources. It tries to download an appropriate artifact compressed by brotli, then gzip, then uncompressed. (Since 1.7.0) If the artifact was downloaded and the addon pins an artifactHashes bag in its package.json, its SHA-256 is checked against the bag entry for this platform before it is written; a mismatch — or a slot the bag does not cover — it builds from sources. Only the canonical GitHub source is checked; a mirror (--host / DOWNLOADHOST) is never checked. See Verifying artifacts. If it works done. If all downloads (or the integrity check) failed it builds from sources. In order to check that the downloaded artifact works: It runs npm run verify-build. You may provide the script verify-build to do the checking. - If it returns with 0 exit code, we are done. Otherwise it builds from sources. If there is no verify-build, it tries npm test. - If it returns with 0 exit code, we are done. Otherwise it builds from sources. If both scripts are missing it builds from sources. If it was determined to build the artifact from sources, it runs npm run rebuild, which should be provided."
-    },
-    {
-      "id": 72,
-      "page": "install‐from‐cache",
-      "title": "How to use",
-      "heading": "Environment variables",
-      "anchor": "environment-variables",
-      "text": "DEVELOPMENTSKIPGETTINGASSET — if it is set to a non-empty value, it forces the build from sources. It is useful for development and testing. DEVELOPMENTSHOWVERIFICATIONRESULTS — if it is non-empty, it shows the verification output. Otherwise, the output is suppressed to avoid scaring unsuspecting users with possible errors. It is useful for development and testing. DOWNLOADHOST — if set, its value is used instead of https://github.com. (Since 1.3.0) DOWNLOADSKIPPATH — if set to a non-empty value, it allows to skip a project-specific part of path. See below for more details. (Since 1.3.0) DOWNLOADSKIPVER — if set to a non-empty value, it allows to skip a version-specific part of path. See below for more details. (Since 1.5.0) DOWNLOADAGENT — path to a JS module whose default export is an http.Agent instance. Used as the agent option for every download. Useful for routing through corporate HTTP/HTTPS/SOCKS proxies. The variable name can be overridden with --agent-var (see below) for project-specific isolation. See Using a proxy for details and examples. (Since 1.6.0) DOWNLOADNAPI — if set to an integer N-API level, the URL slot that normally encodes the Node ABI is replaced with napi-v${level}. Equivalent to --napi; the variable name can be overridden with --napi-var. See Using N-API. (Since 1.7.0) DOWNLOADFORCEBUILD — if set to a non-empty value, the download is skipped entirely and the project is built from sources. A clearly-named alias for DEVELOPMENTSKIPGETTINGASSET; equivalent to --force-build, and the variable name can be overridden with --force-build-var. (Since 1.7.0) GITHUBSERVERURL — the canonical GitHub host used for the default (integrity-verified) download; defaults to https://github.com. GitHub Actions sets it automatically, and GitHub Enterprise can point the verified download at its own instance. Unlike DOWNLOADHOST, a GITHUBSERVERURL source is still integrity-checked. See Verifying artifacts. This script is meant to be run using npm run. It relies on npm environment variables to learn about the project."
+      "text": "In your package.json (pseudo-code with comments): { // your custom package.json stuff // ... \"scripts\": { // your scripts go here // ... // saves an artifact \"save-to-github\": \"save-to-github-cache --artifact build/Release/ABC.node\", // installs using pre-created artifacts \"install\": \"install-from-cache --artifact build/Release/ABC.node\", // used by \"install\" to test the artifact \"verify-build\": \"node scripts/verify-build.js\" // used by \"install\" to rebuild from sources \"rebuild\": \"node-gyp rebuild\" } } When a project, which uses install-artifact-from-github, is being installed, it does the following actions: Acquiring an artifact from the cache (an appropriate GitHub release). If the environment variable DEVELOPMENTSKIPGETTINGASSET is set to a non-empty value it builds from sources. If the file .development is present in the project folder it builds from sources. (Since 1.7.0) If a forced build is requested (--force-build, or DOWNLOADFORCEBUILD / --force-build-var) it builds from sources. It tries to download an appropriate artifact compressed by brotli, then gzip, then uncompressed. (Since 1.7.0) If the artifact was downloaded and the addon pins an artifactHashes bag in its package.json, its SHA-256 is checked against the bag entry for this platform before it is written; a mismatch — or a slot the bag does not cover — it builds from sources. Only the canonical GitHub source — the addon’s own / / /releases/download/, taken from its package.json — is checked; a mirror (--host / DOWNLOADHOST) resolving elsewhere is never checked, though one resolving back onto that prefix still is. See Verifying artifacts. If it works done. If all downloads (or the integrity check) failed it builds from sources. In order to check that the downloaded artifact works: It runs npm run verify-build. You may provide the script verify-build to do the checking. - If it returns with 0 exit code, we are done. Otherwise it builds from sources. If there is no verify-build, it tries npm test. - If it returns with 0 exit code, we are done. Otherwise it builds from sources. If both scripts are missing it builds from sources. If it was determined to build the artifact from sources, it runs npm run rebuild, which should be provided."
     },
     {
       "id": 73,
       "page": "install‐from‐cache",
       "title": "How to use",
-      "heading": "Command-line parameters",
-      "anchor": "command-line-parameters",
-      "text": "--artifact path — points to the location of the downloaded artifact. It is a required parameter. --prefix prefix — provides a prefix for the generated artifact name. Default: ''. --suffix suffix — provides a suffix for the generated artifact name. Default: ''. --host host — provides a prefix for the download host. It should not end with /. Example: --host https://sample.com/repo. If specified and non-empty, its value sets the host with an optional path prefix. The default: https://github.com. --host-var ENVVAR — provides the name of an environment variable, which value will specify the download host. Example: --host-var RE2DOWNLOADMIRROR. Used only if --host is not specified. If it is not specified, DOWNLOADHOST name is assumed. If the specified environment variable is empty, https://github.com will be used. --skip-path — if present, allows skipping a project-specific part of the path. If present, a project-specific part of the path. See below for more details. The default: don't skip. --skip-path-var ENVVAR — provides the name of an environment variable, which value will specify if a project-specific part of the path should be skipped. Example: --skip-path-var RE2SKIPPATH. Used only if --skip-path is not specified. If it is not specified, DOWNLOADSKIPPATH name is assumed. If the specified environment variable is non-empty, a project-specific part of the path should be skipped. --skip-ver — if present, allows skipping a version-specific part of the path. If present, a version-specific part of the path. See below for more details. The default: don't skip. --skip-ver-var ENVVAR — provides the name of an environment variable, which value will specify if a version-specific part of the path should be skipped. Example: --skip-ver-var RE2SKIPVER. Used only if --skip-ver is not specified. If it is not specified, DOWNLOADSKIPVER name is assumed. If the specified environment variable is non-empty, a version-specific part of the path should be skipped. (Since 1.5.0) --agent module-path — path to a JS module whose default export is an http.Agent instance. Used as the agent option for every HTTP(S) download. Resolved relative to process.cwd(). If specified and non-empty, its value wins over any --agent-var env var. (Since 1.5.0) --agent-var ENVVAR — provides the name of an environment variable whose value will specify the agent module path. Example: --agent-var RE2DOWNLOADAGENT. Used only if --agent is not specified. If it is not specified, DOWNLOADAGENT name is assumed. If the specified environment variable is empty, no agent is used (default behavior). See Using a proxy for end-to-end examples. (Since 1.6.0) --napi level — declare the N-API version this addon's binary targets. When set, the URL slot that normally encodes the Node ABI (process.versions.modules) is replaced with napi-v${level}. Example: --napi 8 produces asset names like ${prefix}linux-x64-napi-v8${suffix}. (Since 1.6.0) --napi-var ENVVAR — provides the name of an environment variable whose value will specify the N-API level. Example: --napi-var RE2NAPI. Used only if --napi is not specified. If it is not specified, DOWNLOADNAPI name is assumed. If the specified environment variable is empty, the legacy ABI slot is used. See Using N-API for the full picture and runtime support matrix. (Since 1.7.0) --force-build — skip the prebuilt download entirely and go straight to npm run rebuild. Nothing is fetched or verified; trust collapses to npm plus your own toolchain. A clearly-named alias for the DEVELOPMENTSKIPGETTINGASSET / .development short-circuit. (Since 1.7.0) --force-build-var ENVVAR — provides the name of an environment variable whose non-empty value forces the source build. Used only if --force-build is not specified. If it is not specified, DOWNLOADFORCEBUILD name is assumed. Ultimately, the downloadable file name has the following format: ${host}/${user}/${repo}/releases/download/${tag}/${prefix}${platform}-${arch}-${abiSlot}${suffix}${compression} The abiSlot is either napi-v${level} (since 1.6.0, when --napi/DOWNLOADNAPI is set) or the legacy Node ABI from process.versions.modules. Where: host is a hostname with an optional path prefix. See above --host and --host-var for more details. user is a repository user name. It is deduced from package.json. repo is a repository name. It is deduced from package.json. tag is a tag that triggered the build. It is deduced from package.json. prefix is a user-supplied value (see above). platform is based on process.platform. Because Linux has different implementations of the C standard library, a special case is made for musl used by distributions like Alpine. Such platforms have a code linux-musl. arch is based on process.arch. abi is based on process.versions.modules. suffix is a user-supplied value (see above). compression can be .br, .gz or an empty string (since 1.4.0) if no compression was applied. Since 1.3.1: platform, arch and abi can be manually overridden for cross-platform builds. It allows specifying a different pre-compiled module to be fetched. In this case, no build verification is done. See \"Recognized NPM parameters\" below to learn how to override platform-specific parameters. Example with default values: https://github.com/uhop/node-re2/releases/download/1.15.2/linux-x64-83.br. If --skip-path is specified or --skip-path-var environment variable values is non-empty the following part of the path will be skipped: /${user}/${repo}/releases/download If --skip-ver is specified or --skip-ver-var environment variable values is non-empty the following part of the path will be skipped: /${tag} Both those variables are used mostly to organize local mirrors. The former example with DOWNLOADHOST=https://local.mirror, DOWNLOADSKIPPATH=1, DOWNLOADSKIPVER=1: https://local.mirror/linux-x64-83.br."
+      "heading": "Environment variables",
+      "anchor": "environment-variables",
+      "text": "DEVELOPMENTSKIPGETTINGASSET — if it is set to a non-empty value, it forces the build from sources. It is useful for development and testing. DEVELOPMENTSHOWVERIFICATIONRESULTS — if it is non-empty, it shows the verification output. Otherwise, the output is suppressed to avoid scaring unsuspecting users with possible errors. It is useful for development and testing. DOWNLOADHOST — if set, its value is used instead of the addon's own host (its repository.url, or https://github.com when that names none). (Since 1.3.0) DOWNLOADSKIPPATH — if set to a non-empty value, it allows to skip a project-specific part of path. See below for more details. (Since 1.3.0) DOWNLOADSKIPVER — if set to a non-empty value, it allows to skip a version-specific part of path. See below for more details. (Since 1.5.0) DOWNLOADAGENT — path to a JS module whose default export is an http.Agent instance. Used as the agent option for every download. Useful for routing through corporate HTTP/HTTPS/SOCKS proxies. The variable name can be overridden with --agent-var (see below) for project-specific isolation. See Using a proxy for details and examples. (Since 1.6.0) DOWNLOADNAPI — if set to an integer N-API level, the URL slot that normally encodes the Node ABI is replaced with napi-v${level}. Equivalent to --napi; the variable name can be overridden with --napi-var. See Using N-API. (Since 1.7.0) DOWNLOADFORCEBUILD — if set to a non-empty value, the download is skipped entirely and the project is built from sources. A clearly-named alias for DEVELOPMENTSKIPGETTINGASSET; equivalent to --force-build, and the variable name can be overridden with --force-build-var. This script is meant to be run using npm run. It relies on npm environment variables to learn about the project."
     },
     {
       "id": 74,
+      "page": "install‐from‐cache",
+      "title": "How to use",
+      "heading": "Command-line parameters",
+      "anchor": "command-line-parameters",
+      "text": "--artifact path — points to the location of the downloaded artifact. It is a required parameter. --prefix prefix — provides a prefix for the generated artifact name. Default: ''. --suffix suffix — provides a suffix for the generated artifact name. Default: ''. --host host — provides a prefix for the download host. It should not end with /. Example: --host https://sample.com/repo. If specified and non-empty, its value sets the host with an optional path prefix. The default: https://github.com. --host-var ENVVAR — provides the name of an environment variable, which value will specify the download host. Example: --host-var RE2DOWNLOADMIRROR. Used only if --host is not specified. If it is not specified, DOWNLOADHOST name is assumed. If the specified environment variable is empty, https://github.com will be used. --skip-path — if present, allows skipping a project-specific part of the path. If present, a project-specific part of the path. See below for more details. The default: don't skip. --skip-path-var ENVVAR — provides the name of an environment variable, which value will specify if a project-specific part of the path should be skipped. Example: --skip-path-var RE2SKIPPATH. Used only if --skip-path is not specified. If it is not specified, DOWNLOADSKIPPATH name is assumed. If the specified environment variable is non-empty, a project-specific part of the path should be skipped. --skip-ver — if present, allows skipping a version-specific part of the path. If present, a version-specific part of the path. See below for more details. The default: don't skip. --skip-ver-var ENVVAR — provides the name of an environment variable, which value will specify if a version-specific part of the path should be skipped. Example: --skip-ver-var RE2SKIPVER. Used only if --skip-ver is not specified. If it is not specified, DOWNLOADSKIPVER name is assumed. If the specified environment variable is non-empty, a version-specific part of the path should be skipped. (Since 1.5.0) --agent module-path — path to a JS module whose default export is an http.Agent instance. Used as the agent option for every HTTP(S) download. Resolved relative to process.cwd(). If specified and non-empty, its value wins over any --agent-var env var. (Since 1.5.0) --agent-var ENVVAR — provides the name of an environment variable whose value will specify the agent module path. Example: --agent-var RE2DOWNLOADAGENT. Used only if --agent is not specified. If it is not specified, DOWNLOADAGENT name is assumed. If the specified environment variable is empty, no agent is used (default behavior). See Using a proxy for end-to-end examples. (Since 1.6.0) --napi level — declare the N-API version this addon's binary targets. When set, the URL slot that normally encodes the Node ABI (process.versions.modules) is replaced with napi-v${level}. Example: --napi 8 produces asset names like ${prefix}linux-x64-napi-v8${suffix}. (Since 1.6.0) --napi-var ENVVAR — provides the name of an environment variable whose value will specify the N-API level. Example: --napi-var RE2NAPI. Used only if --napi is not specified. If it is not specified, DOWNLOADNAPI name is assumed. If the specified environment variable is empty, the legacy ABI slot is used. See Using N-API for the full picture and runtime support matrix. (Since 1.7.0) --force-build — skip the prebuilt download entirely and go straight to npm run rebuild. Nothing is fetched or verified; trust collapses to npm plus your own toolchain. A clearly-named alias for the DEVELOPMENTSKIPGETTINGASSET / .development short-circuit. (Since 1.7.0) --force-build-var ENVVAR — provides the name of an environment variable whose non-empty value forces the source build. Used only if --force-build is not specified. If it is not specified, DOWNLOADFORCEBUILD name is assumed. Ultimately, the downloadable file name has the following format: ${host}/${user}/${repo}/releases/download/${tag}/${prefix}${platform}-${arch}-${abiSlot}${suffix}${compression} The abiSlot is either napi-v${level} (since 1.6.0, when --napi/DOWNLOADNAPI is set) or the legacy Node ABI from process.versions.modules. Where: host is a hostname with an optional path prefix. It defaults to the host in the addon's repository.url, or https://github.com when that is a shorthand. See above --host and --host-var for more details. user is a repository user name. It is deduced from package.json. repo is a repository name. It is deduced from package.json. tag is a tag that triggered the build. It is deduced from package.json. prefix is a user-supplied value (see above). platform is based on process.platform. Because Linux has different implementations of the C standard library, a special case is made for musl used by distributions like Alpine. Such platforms have a code linux-musl. arch is based on process.arch. abi is based on process.versions.modules. suffix is a user-supplied value (see above). compression can be .br, .gz or an empty string (since 1.4.0) if no compression was applied. Since 1.3.1: platform, arch and abi can be manually overridden for cross-platform builds. It allows specifying a different pre-compiled module to be fetched. In this case, no build verification is done. See \"Recognized NPM parameters\" below to learn how to override platform-specific parameters. Example with default values: https://github.com/uhop/node-re2/releases/download/1.15.2/linux-x64-83.br. If --skip-path is specified or --skip-path-var environment variable values is non-empty the following part of the path will be skipped: /${user}/${repo}/releases/download If --skip-ver is specified or --skip-ver-var environment variable values is non-empty the following part of the path will be skipped: /${tag} Both those variables are used mostly to organize local mirrors. The former example with DOWNLOADHOST=https://local.mirror, DOWNLOADSKIPPATH=1, DOWNLOADSKIPVER=1: https://local.mirror/linux-x64-83.br."
+    },
+    {
+      "id": 75,
       "page": "install‐from‐cache",
       "title": "How to use",
       "heading": "Recognized NPM parameters",
@@ -607,7 +615,7 @@
       "text": "Some parameters can be specified when using NPM like this: npm install re2 --platform=linux The full list of such parameters: Since 1.3.1: Parameters used to specify platform-specific values for cross-platform builds to specify manually what pre-compiled binary to fetch: --platform=XXX — platform value such as darwin, win32, linux, linux-musl. The default is the current platform based on process.platform. --platform-arch=XXX — platform CPU architecture such as x64. The default is the current CPU architecture based on process.arch. --platform-abi=XXX — platform ABI version such as 108. The default is the ABI of the currently running Node based on process.versions.modules."
     },
     {
-      "id": 75,
+      "id": 76,
       "page": "install‐from‐cache",
       "title": "How to use",
       "heading": "Example",
@@ -615,7 +623,7 @@
       "text": "The realistic complex example can be found in uhop/node-re2: package.json sets it up. builds.yaml implements a complex workflow."
     },
     {
-      "id": 76,
+      "id": 77,
       "page": "install‐from‐cache",
       "title": "How to use",
       "heading": "Notes",
@@ -623,7 +631,7 @@
       "text": "Notes"
     },
     {
-      "id": 77,
+      "id": 78,
       "page": "install‐from‐cache",
       "title": "How to use",
       "heading": "NPM 12",
@@ -631,7 +639,7 @@
       "text": "Starting with npm 12 (July 2026), npm does not run dependency lifecycle scripts by default. install-from-cache runs as the consuming package's install script, so end users must approve that package once (npm approve-scripts ) — otherwise neither the prebuilt download nor the node-gyp fallback runs. See NPM 12 and install scripts for the consumer flow and author guidance."
     },
     {
-      "id": 78,
+      "id": 79,
       "page": "install‐from‐cache",
       "title": "How to use",
       "heading": "What builds are available?",
@@ -639,7 +647,7 @@
       "text": "It can be checked on GitHub using a URL like this: https://github.com/uhop/node-re2/releases/tag/TAG Where TAG is a version name. Example: https://github.com/uhop/node-re2/releases/tag/1.17.6"
     },
     {
-      "id": 79,
+      "id": 80,
       "page": "install‐from‐cache",
       "title": "How to use",
       "heading": "NPM 7",
@@ -647,7 +655,7 @@
       "text": "Update on 11/12/2020: npm 7 has changed completely what data it exposes through environment variables. Instead, it provides a path to package.json. Arguably it is a less messy alternative. Support for npm 7 is implemented starting with version 1.15.9. Previous versions fail gracefully and build locally."
     },
     {
-      "id": 80,
+      "id": 81,
       "page": "install‐from‐cache",
       "title": "How to use",
       "heading": "Fixed in NPM 7",
@@ -655,7 +663,7 @@
       "text": "These notes are kept here for posterity: Unfortunately, NPM 7 introduced an error: npm ci does not build a binary extension. If you encountered this problem, please use npm i instead. The bug was filed with NPM: https://github.com/npm/cli/issues/2169"
     },
     {
-      "id": 81,
+      "id": 82,
       "page": "install‐from‐cache",
       "title": "How to use",
       "heading": "Yarn & PNPM",
@@ -663,7 +671,7 @@
       "text": "Both those package managers were confused by the npm 7 change and removed too much variables. Bugs were filed with them and fixed."
     },
     {
-      "id": 82,
+      "id": 83,
       "page": "save‐to‐github‐cache",
       "title": "How to use",
       "heading": "How to use",
@@ -671,7 +679,7 @@
       "text": "save-to-github-cache saves a binary artifact to a Github release according to the platform, architecture, and Node ABI. Note: this utility was moved from its own project and renamed from save-to-github to save-to-github-cache to avoid a name clash."
     },
     {
-      "id": 83,
+      "id": 84,
       "page": "save‐to‐github‐cache",
       "title": "How to use",
       "heading": "How to use",
@@ -679,7 +687,7 @@
       "text": "In your package.json (pseudo-code with comments): { // your custom package.json stuff // ... \"scripts\": { // your scripts go here // ... // saves an artifact \"save-to-github\": \"save-to-github-cache --artifact build/Release/ABC.node\", } } Let's assume that our workflow is like that: Development with multiple commits, tests, rinse, repeat. When we are ready to release we tag using a semantic versioning, e.g., 2.0.1. Now is the good time to build and save artifacts. Then we publish our package on npm, GitHub Packages, or any other repository of your choice. Let's enable GitHub actions on the project to automate our builds on tagging. Create a file (e.g., build.yml) in .github/workflows folder with the following content: name: Node.js builds on: push: tags: - v?[0-9]+.[0-9]+.[0-9]+.[0-9]+ - v?[0-9]+.[0-9]+.[0-9]+ - v?[0-9]+.[0-9]+ jobs: create-release: name: Create release runs-on: ubuntu-latest steps: - name: Create release uses: actions/create-release@v1 env: GITHUBTOKEN: ${{secrets.GITHUBTOKEN}} with: tagname: ${{github.ref}} releasename: Release ${{github.ref}} draft: false prerelease: false build: name: Node.js ${{matrix.node-version}} on ${{matrix.os}} needs: create-release runs-on: ${{matrix.os}} strategy: matrix: os: [windows-latest, macOS-latest, ubuntu-latest] node-version: [10, 12, 14] steps: - uses: actions/checkout@v2 with: submodules: true - name: Setup Node.js ${{matrix.node-version}} uses: actions/setup-node@v1 with: node-version: ${{matrix.node-version}} - name: Get NPM cache directory id: npm-cache run: | echo \"::set-output name=dir::$(npm config get cache)\" - name: Cache node modules uses: actions/cache@v2 with: path: ${{steps.npm-cache.outputs.dir}} key: ${{runner.os}}-node-${{hashFiles('/package-lock.json')}} restore-keys: | ${{runner.os}}-node- ${{runner.os}}- - name: Install the package and run tests env: DEVELOPMENTSKIPGETTINGASSET: true run: | npm ci npm run build --if-present npm test - name: Save to GitHub release env: GITHUBTOKEN: ${{secrets.GITHUBTOKEN}} run: npm run save-to-github It will build and save 9 artifacts on all permutations of Windows/MacOS/Ubuntu for Node 10/12/14."
     },
     {
-      "id": 84,
+      "id": 85,
       "page": "save‐to‐github‐cache",
       "title": "How to use",
       "heading": "Environment variables",
@@ -687,7 +695,7 @@
       "text": "The project doesn't use any user-settable environment variables, but it is meant to be run using a GitHub action. It relies on GitHub action's environment variables for security and information on a repository and a tag. It is very likely that our package uses install-from-cache too. In this case, it makes sense to set DEVELOPMENTSKIPGETTINGASSET to a non-empty value. This way during the build we are forcing an artifact to be built anew."
     },
     {
-      "id": 85,
+      "id": 86,
       "page": "save‐to‐github‐cache",
       "title": "How to use",
       "heading": "Command-line parameters",
@@ -695,7 +703,7 @@
       "text": "--artifact path — points to a location of the artifact. It is a required parameter. --prefix prefix — provides a prefix for the generated artifact name. Default: ''. --suffix suffix — provides a suffix for the generated artifact name. Default: ''. --format format — (since 1.4.0) provides a list of compression formats used to save an artifact. It can be a comma-separated string of br for brotli, gz for gzip, and/or none for no compression. Example: br,gz,none. Default: br. (Since 1.6.0) --napi level — declare the N-API version this binary targets. When set, the URL slot that normally encodes the Node ABI is replaced with napi-v${level}, producing names like ${prefix}linux-x64-napi-v8${suffix}. The matching install-from-cache invocation must pass the same --napi (or read it from the same env var). See Using N-API. (Since 1.6.0) --napi-var ENVVAR — provides the name of an environment variable whose value will specify the N-API level. Example: --napi-var RE2NAPI. Used only if --napi is not specified. If it is not specified, DOWNLOADNAPI name is assumed. Ultimately, the file name has the following format: ${prefix}${platform}-${arch}-${abiSlot}${suffix}${compression} Where: prefix is a user-supplied value (see above). platform is process.platform. Because Linux has different implementations of the C standard library, a special case is made for musl used by distributions like Alpine. Such platforms have a code linux-musl. arch is process.arch. abiSlot is either: napi-v${level} if --napi (or the env var) declares an N-API level. (Since 1.6.0) Otherwise process.versions.modules (the legacy Node ABI version). suffix is a user-supplied value (see above). compression can be .br (if available on the platform), .gz, or an empty string (since 1.4.0) if no compression was applied. Example with default values (legacy ABI): linux-x64-83.br. Example with --napi 8: linux-x64-napi-v8.br."
     },
     {
-      "id": 86,
+      "id": 87,
       "page": "save‐to‐github‐cache",
       "title": "How to use",
       "heading": "Verifying what you uploaded",
@@ -703,7 +711,7 @@
       "text": "(Since 1.7.0) once artifacts are on the release, hash-github-cache can record their SHA-256 into your addon's package.json so install-from-cache verifies every download against them. See Verifying artifacts."
     },
     {
-      "id": 87,
+      "id": 88,
       "page": "save‐to‐github‐cache",
       "title": "How to use",
       "heading": "Example",
