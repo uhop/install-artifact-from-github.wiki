@@ -121,7 +121,7 @@ The `abiSlot` is either `napi-v${level}` _(since 1.6.0, when `--napi`/`DOWNLOAD_
 
 Where:
 
-- `host` is a hostname with an optional path prefix. It defaults to the host in the addon's `repository.url`, or `https://github.com` when that is a shorthand. See above `--host` and `--host-var` for more details.
+- `host` is a hostname with an optional path prefix. It defaults to the host in the addon's `repository.url`, or `https://github.com` when that is a shorthand. If your releases are served somewhere other than the host your `repository.url` names, set `--host` / `DOWNLOAD_HOST` to the release host &mdash; note that doing so makes it a mirror, so the integrity check is skipped unless the resulting URL lands back on your release location. See above `--host` and `--host-var` for more details.
 - `user` is a repository user name. It is deduced from `package.json`.
 - `repo` is a repository name. It is deduced from `package.json`.
 - `tag` is a tag that triggered the build. It is deduced from `package.json`.
