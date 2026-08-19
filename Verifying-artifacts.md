@@ -48,6 +48,17 @@ No change is needed on the `install-from-cache` side &mdash; verification switch
 
 "Canonical GitHub source" means the download URL resolved to somewhere under `<host>/<owner>/<repo>/releases/download/` &mdash; your addon&rsquo;s own release location, taken from its `package.json`. The host comes from your `repository.url` when that is a full URL, so an addon hosted on a GitHub Enterprise instance is verified against its own instance; the `owner/repo` shorthand falls back to `https://github.com`. That is what you get when you set no mirror, and equally what a `--host` / `DOWNLOAD_HOST` mirror resolving back onto that prefix gets you, so such a mirror keeps its check. What switches the check off is the bytes coming from somewhere else &mdash; another host, or another path on `github.com` &mdash; not the override being present: the hashes attest to what the author published at that one location. The hash is computed over the **decompressed** binary, so a mirror that recompresses the same binary into a different wire format does not spuriously fail.
 
+# The tag lags the bag
+
+The release order above has a consequence worth knowing: **the version tag never carries its own release's hashes.** The bag is computed from assets that exist only after CI has built the tagged commit, and it is stamped at `npm publish` &mdash; so it reaches the immutable tarball, and reaches git only in the commit you make _afterward_, one commit past the tag. `package.json` at the tag holds whatever bag was there when you tagged: the previous release's, if nothing cleared it. (`hash-github-cache --check` at a tag can therefore never pass.)
+
+That is not a hole in the verification model &mdash; the npm tarball is the artifact the hashes protect, and it is right; git was never the thing being verified. But it shapes two things:
+
+- **A git install of a tag** (`npm install owner/addon#1.2.3` &mdash; opt-in via `--allow-git` under npm 12) downloads the release binary, fails the check against a bag that describes some other release, and **builds from source**. Fail-closed, as designed &mdash; slow rather than unsafe. Say so in your README, so the `Integrity check failed` line does not read as tampering to the rare git installer.
+- **Keep the tag honest.** In the commit that bumps the version, reset the bag to an empty object rather than leaving the previous release's hashes in place: `npm pkg set artifactHashes='{}' --json`. An empty bag makes no false claim &mdash; a downloaded binary is still rejected (no entry for its slot), and `--check` reports `missing:` rather than `mismatch:`. Do **not** delete the key: an _absent_ bag switches verification off entirely (the last rule above), so a git install of that tag would use an unverified download.
+
+The only way for the tag itself to carry the right bag is to reverse the order &mdash; build, hash, _then_ commit and tag &mdash; which puts CI in charge of a commit on your default branch. Whether that is worth its moving parts depends on whether anyone installs your addon from git. The utilities are indifferent to the order: `hash-github-cache --from <dir>` hashes local artifacts, and `--from-release <tag>` hashes any release you name.
+
 # Opting out of downloads entirely
 
 The strongest choice a consumer can make is to not download at all &mdash; build from source, trusting only npm plus the local toolchain. Set the environment variable when installing:

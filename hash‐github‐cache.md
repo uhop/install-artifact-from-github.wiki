@@ -16,7 +16,7 @@ Add a single `prepublishOnly` hook to your addon's `package.json`:
 
 Now a plain `npm publish` &mdash; run after the release's binaries have been built and uploaded &mdash; hashes the release assets, stamps an `artifactHashes` map into `package.json`, and packs the updated file. Because the write happens on **every** publish, the bag can never go stale; if the release is missing or incomplete for the version being published, the command fails and aborts the publish rather than shipping a partial bag.
 
-The stamped `package.json` is left in your working tree &mdash; commit it after the release.
+The stamped `package.json` is left in your working tree &mdash; commit it after the release. That commit lands one past the version tag, so the tag itself never carries its own bag; see [The tag lags the bag](Verifying-artifacts#the-tag-lags-the-bag) for what that means for git installs and for keeping the tag honest.
 
 ## An explicit alternative
 
