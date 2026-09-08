@@ -69,7 +69,7 @@ Exactly one of `--write` / `--check` is required.
 
 # Environment variables
 
-- `GITHUB_API_URL` &mdash; base URL of the GitHub REST API for `--from-release`. Any path it carries is preserved, so GitHub Enterprise's `https://your.instance/api/v3` works as-is (GitHub Actions sets this for you on every instance). When it is unset, the default follows the addon's own `repository.url`: `https://api.github.com` for `github.com`, and `<host>/api/v3` for anything else &mdash; so a local `--from-release` run against an enterprise-hosted addon reaches the right API without configuration.
+- `GITHUB_API_URL` &mdash; base URL of the GitHub REST API for `--from-release`. Any path it carries is preserved, so GitHub Enterprise's `https://your.instance/api/v3` works as-is (GitHub Actions sets this for you on every instance). When it is unset, the default follows the addon's own `repository.url`: `https://api.github.com` for `github.com`, `https://api.<subdomain>.ghe.com` for a GitHub Enterprise Cloud host with data residency (`<subdomain>.ghe.com`), and `<host>/api/v3` for any other host (GitHub Enterprise Server) &mdash; so a local `--from-release` run against an enterprise-hosted addon reaches the right API without configuration.
 - `GITHUB_TOKEN` / `PERSONAL_TOKEN` &mdash; used to read a **private** repository's release. Public repositories need no token. Authorization is dropped when a download follows a redirect to the asset CDN, so a token is never sent to a third-party host.
 
 # Example

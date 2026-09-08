@@ -1,5 +1,17 @@
 The full release history of `install-artifact-from-github`. The [README](https://github.com/uhop/install-artifact-from-github#release-history) shows the recent releases only.
 
+# 1.8.1 (2026-09-08)
+
+**Fixed: `install-from-cache` under Corepack.** The addon's `verify-build`, `test`, and `rebuild` scripts were run as `npm run …`. In a project whose `package.json` declares another manager in `packageManager`, Corepack's `npm` shim refuses that with `This project is configured to use pnpm`, so a valid artifact was discarded and the install fell back to a source build. The scripts now run with the package manager that runs the install itself, read from `npm_execpath` (npm, pnpm, Yarn, and Bun all set it); `npm` is used only when the variable is unset, which keeps plain npm installs byte-for-byte as before. The `test` fallback is addressed as `run test`, since `bun test` is Bun's own test runner. See [install-from-cache](install‐from‐cache) &sect; Package managers. Thx, [rainecheck](https://github.com/rainecheck).
+
+**Fixed: redirect handling in all three utilities.** A relative `Location` header crashed the request; it is now resolved against the URL that produced it, and a chain is capped at five hops. Credentials are scoped per origin: `save-to-github-cache` no longer forwards its token to whatever host a cross-origin redirect names, and `hash-github-cache` no longer drops it on a same-origin API redirect. Abandoned redirect bodies are drained, which is what had been holding sockets open &mdash; a 24-asset `hash-github-cache --from-release` run went from about 35 seconds to 4.
+
+**GitHub Enterprise: the API base follows the addon's host.** When `GITHUB_API_URL` is unset, `hash-github-cache --from-release` derives the REST base from the addon's own `repository.url`: `https://api.github.com` for `github.com`, `https://api.<subdomain>.ghe.com` for an Enterprise Cloud host with data residency, and `<host>/api/v3` for an Enterprise Server host. A configured `GITHUB_API_URL` keeps any path it carries (`/api/v3`) in both `hash-github-cache` and `save-to-github-cache`, where joining it as a URL base used to drop the path.
+
+**Private releases: authenticated asset downloads.** With `GITHUB_TOKEN` / `PERSONAL_TOKEN` set, `hash-github-cache --from-release` fetches each asset through the API asset URL with `Accept: application/octet-stream`, the documented route for private assets; without a token it stays on `browser_download_url`, which is not rate-limited. The token is dropped at the redirect to the asset CDN.
+
+**A failed source build reports one line.** When the last-resort `rebuild` script fails, `install-from-cache` prints `The rebuild has failed: exit code N.` and exits with that code, instead of dying under an unhandled-rejection stack trace. The non-zero exit is unchanged, so an `install` script that chains `|| node-gyp rebuild` on it behaves as before.
+
 # 1.8.0 (2026-08-18)
 
 **Fixed: downloads misdirected under GitHub Enterprise Actions.** `install-from-cache` had been treating `GITHUB_SERVER_URL` as a default download host. GitHub Actions sets that variable to the instance _running the workflow_, not to the host of a dependency's artifacts, so on GitHub Enterprise Cloud with data residency every public addon's download was aimed at the enterprise domain and fell through to a source build. Workflows cannot override reserved `GITHUB_*` variables, so there was no fix from the consumer side. The variable is no longer consulted. Thx, [Jack Myers](https://github.com/JackMyers001).
