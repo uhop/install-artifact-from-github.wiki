@@ -37,12 +37,14 @@ When a project, which uses `install-artifact-from-github`, is being installed, i
   5. _(Since 1.7.0)_ If the artifact was downloaded and the addon pins an [`artifactHashes`](Verifying-artifacts) bag in its `package.json`, its SHA-256 is checked against the bag entry for this platform **before** it is written; a mismatch &mdash; or a slot the bag does not cover &mdash; &rArr; it builds from sources. Only the canonical GitHub source &mdash; the addon&rsquo;s own `<host>/<owner>/<repo>/releases/download/`, taken from its `package.json` &mdash; is checked; a mirror (`--host` / `DOWNLOAD_HOST`) resolving elsewhere is never checked, though one resolving back onto that prefix still is. See [Verifying artifacts](Verifying-artifacts).
   6. If it works &rArr; done. If all downloads (or the integrity check) failed &rArr; it builds from sources.
 - In order to check that the downloaded artifact works:
-  - It runs `npm run verify-build`. You may provide the script `verify-build` to do the checking.
+  - It runs the `verify-build` script. You may provide the script `verify-build` to do the checking.
     - If it returns with 0 exit code, we are done. Otherwise &rArr; it builds from sources.
-  - If there is no `verify-build`, it tries `npm test`.
+  - If there is no `verify-build`, it tries the `test` script.
     - If it returns with 0 exit code, we are done. Otherwise &rArr; it builds from sources.
   - If both scripts are missing &rArr; it builds from sources.
-- If it was determined to build the artifact from sources, it runs `npm run rebuild`, which should be provided.
+- If it was determined to build the artifact from sources, it runs the `rebuild` script, which should be provided.
+
+The scripts are run with the package manager that runs the install itself. See [Package managers](#package-managers) below.
 
 # Environment variables
 
@@ -58,7 +60,7 @@ When a project, which uses `install-artifact-from-github`, is being installed, i
 - _(Since 1.6.0)_ `DOWNLOAD_NAPI` &mdash; if set to an integer N-API level, the URL slot that normally encodes the Node ABI is replaced with `napi-v${level}`. Equivalent to `--napi`; the variable name can be overridden with `--napi-var`. See [Using N-API](./Using-N-API).
 - _(Since 1.7.0)_ `DOWNLOAD_FORCE_BUILD` &mdash; if set to a non-empty value, the download is skipped entirely and the project is built from sources. A clearly-named alias for `DEVELOPMENT_SKIP_GETTING_ASSET`; equivalent to `--force-build`, and the variable name can be overridden with `--force-build-var`.
 
-This script is meant to be run using `npm run`. It relies on
+This script is meant to be run by a package manager as the addon's `install` script. It relies on
 [npm environment variables](https://docs.npmjs.com/misc/config#environment-variables) to learn about the project.
 
 # Command-line parameters
@@ -106,7 +108,7 @@ This script is meant to be run using `npm run`. It relies on
   - If it is not specified, `DOWNLOAD_NAPI` name is assumed.
   - If the specified environment variable is empty, the legacy ABI slot is used.
   - See [Using N-API](./Using-N-API) for the full picture and runtime support matrix.
-- _(Since 1.7.0)_ `--force-build` &mdash; skip the prebuilt download entirely and go straight to `npm run rebuild`. Nothing is fetched or verified; trust collapses to npm plus your own toolchain. A clearly-named alias for the `DEVELOPMENT_SKIP_GETTING_ASSET` / `.development` short-circuit.
+- _(Since 1.7.0)_ `--force-build` &mdash; skip the prebuilt download entirely and go straight to the `rebuild` script. Nothing is fetched or verified; trust collapses to npm plus your own toolchain. A clearly-named alias for the `DEVELOPMENT_SKIP_GETTING_ASSET` / `.development` short-circuit.
 - _(Since 1.7.0)_ `--force-build-var ENVVAR` &mdash; provides the name of an environment variable whose non-empty value forces the source build.
   - Used only if `--force-build` is not specified.
   - If it is not specified, `DOWNLOAD_FORCE_BUILD` name is assumed.
@@ -206,3 +208,9 @@ These notes are kept here for posterity:
 ## Yarn & PNPM
 
 Both those package managers were confused by the `npm 7` change and removed too much variables. Bugs were filed with them and fixed.
+
+## Package managers
+
+`install-from-cache` runs the addon's `verify-build`, `test`, and `rebuild` scripts with the package manager that runs the install, not with `npm` by name. Every manager names its own executable in the `npm_execpath` environment variable of the scripts it runs &mdash; npm, pnpm, Yarn, and Bun all set it &mdash; so the scripts run under the same manager and version as the install itself. A `.js`, `.cjs`, or `.mjs` value runs under the current `node`; anything else runs as is. When the variable is unset, `npm` is used.
+
+This matters under [Corepack](https://github.com/nodejs/corepack). In a project whose `package.json` declares `"packageManager": "pnpm@..."` (or Yarn), Corepack's `npm` shim refuses to run with `This project is configured to use pnpm`. A hardcoded `npm run verify-build` was refused there, so the helper discarded a valid artifact and fell back to the source build ([issue #30](https://github.com/uhop/install-artifact-from-github/issues/30)).

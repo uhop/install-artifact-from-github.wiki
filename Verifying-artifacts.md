@@ -15,7 +15,7 @@ That record is a **hash bag**: an `artifactHashes` object in your addon's `packa
 }
 ```
 
-At install time, `install-from-cache` downloads the binary, computes its SHA-256, and compares it to the bag entry for the running platform **before writing the file**. A swapped binary no longer matches the hash your immutable package recorded, so it is rejected and the install falls through to `npm run rebuild`.
+At install time, `install-from-cache` downloads the binary, computes its SHA-256, and compares it to the bag entry for the running platform **before writing the file**. A swapped binary no longer matches the hash your immutable package recorded, so it is rejected and the install falls through to the `rebuild` script.
 
 This needs no signing key, no transparency-log service, and no extra network request &mdash; the expectation ships with the package the user already downloaded from npm, and the check is a `node:crypto` SHA-256.
 
@@ -67,7 +67,7 @@ The strongest choice a consumer can make is to not download at all &mdash; build
 DOWNLOAD_FORCE_BUILD=1 npm install <addon>
 ```
 
-`DOWNLOAD_FORCE_BUILD` (or the `--force-build` flag, which an addon author can wire into the `install` script; the variable name is overridable with `--force-build-var`) skips the prebuilt download completely and runs `npm run rebuild`. Nothing is fetched, so there is nothing to verify.
+`DOWNLOAD_FORCE_BUILD` (or the `--force-build` flag, which an addon author can wire into the `install` script; the variable name is overridable with `--force-build-var`) skips the prebuilt download completely and runs the `rebuild` script. Nothing is fetched, so there is nothing to verify.
 
 # What it does not defend against
 

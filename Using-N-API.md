@@ -51,7 +51,7 @@ If you're not sure, **8** is a safe default. It's been around since Node 16, get
 | **Deno 2.0+** | Best-effort       | Deno's N-API is reasonably stable but evolving. Identical asset paths should work; report issues if they don't. |
 | **Electron**  | Use `prebuildify` | This package doesn't yet emit Electron-specific filenames. File an issue if you need it.                        |
 
-The downloader itself doesn't gate on runtime &mdash; it sniffs `process.platform` / `process.arch`, downloads the matching `napi-v${level}` asset, and lets the addon's own load path do whatever runtime check it needs. If the running Node/Bun/Deno doesn't support the declared N-API level, the binary fails to load &rarr; `verify-build` fails &rarr; the install falls through to `npm run rebuild` (which will likely also fail with a useful compiler-side error). That's the intended behavior &mdash; the same fallback chain that's been in place since 1.0.
+The downloader itself doesn't gate on runtime &mdash; it sniffs `process.platform` / `process.arch`, downloads the matching `napi-v${level}` asset, and lets the addon's own load path do whatever runtime check it needs. If the running Node/Bun/Deno doesn't support the declared N-API level, the binary fails to load &rarr; `verify-build` fails &rarr; the install falls through to the `rebuild` script (which will likely also fail with a useful compiler-side error). That's the intended behavior &mdash; the same fallback chain that's been in place since 1.0.
 
 # Configuration
 
