@@ -60,8 +60,7 @@ The scripts are run with the package manager that runs the install itself. See [
 - _(Since 1.6.0)_ `DOWNLOAD_NAPI` &mdash; if set to an integer N-API level, the URL slot that normally encodes the Node ABI is replaced with `napi-v${level}`. Equivalent to `--napi`; the variable name can be overridden with `--napi-var`. See [Using N-API](./Using-N-API).
 - _(Since 1.7.0)_ `DOWNLOAD_FORCE_BUILD` &mdash; if set to a non-empty value, the download is skipped entirely and the project is built from sources. A clearly-named alias for `DEVELOPMENT_SKIP_GETTING_ASSET`; equivalent to `--force-build`, and the variable name can be overridden with `--force-build-var`.
 
-This script is meant to be run by a package manager as the addon's `install` script. It relies on
-[npm environment variables](https://docs.npmjs.com/misc/config#environment-variables) to learn about the project.
+This script is meant to be run by a package manager as the addon's `install` script. It reads the addon's `package.json` file from the path in the `npm_package_json` environment variable, or from the current directory when the variable is unset.
 
 # Command-line parameters
 
@@ -205,12 +204,24 @@ These notes are kept here for posterity:
 
 - Unfortunately, NPM 7 introduced an error: `npm ci` does not build a binary extension. If you encountered this problem, please use `npm i` instead. The bug was filed with NPM: https://github.com/npm/cli/issues/2169
 
-## Yarn & PNPM
-
-Both those package managers were confused by the `npm 7` change and removed too much variables. Bugs were filed with them and fixed.
-
 ## Package managers
 
 _(Since 1.8.1)_ `install-from-cache` runs the addon's `verify-build`, `test`, and `rebuild` scripts with the package manager that runs the install, not with `npm` by name. Every manager names its own executable in the `npm_execpath` environment variable of the scripts it runs &mdash; npm, pnpm, Yarn, and Bun all set it &mdash; so the scripts run under the same manager and version as the install itself. A `.js`, `.cjs`, or `.mjs` value runs under the current `node`; anything else runs as is. When the variable is unset, `npm` is used.
 
 This matters under [Corepack](https://github.com/nodejs/corepack). In a project whose `package.json` declares `"packageManager": "pnpm@..."` (or Yarn), Corepack's `npm` shim refuses to run with `This project is configured to use pnpm`. A hardcoded `npm run verify-build` was refused there, so the helper discarded a valid artifact and fell back to the source build ([issue #30](https://github.com/uhop/install-artifact-from-github/issues/30)).
+
+### Supported package managers
+
+We develop and test this package with npm, and npm is the package manager we support. That means the npm bundled with a [maintained Node.js release](https://endoflife.date/nodejs), and later npm versions.
+
+Other package managers work when they follow the npm standard for install scripts, which includes setting the `npm_package_json` environment variable. If you use one, you are on your own. If something doesn't work for you, submit an issue to that package manager.
+
+We know that these package managers work, starting with the following versions:
+
+- pnpm 10.10.0
+- Yarn 4.0.0
+- Bun 1.4.4
+
+A listed version doesn't mean that every later release works. In each release line, only the last release counts, and only while its maintainers support that line. For the end-of-life dates, see [pnpm](https://endoflife.date/pnpm), [Yarn](https://endoflife.date/yarn), and [Bun](https://endoflife.date/bun) on endoflife.date.
+
+Any other package manager is legacy. For example, npm 6, pnpm 9, and Yarn 1 are legacy. We make no promises about legacy package managers, including the [integrity check](./Verifying-artifacts).
