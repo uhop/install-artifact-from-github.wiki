@@ -1,5 +1,15 @@
 The full release history of `install-artifact-from-github`. The [README](https://github.com/uhop/install-artifact-from-github#release-history) shows the recent releases only.
 
+# 1.8.2 (2026-12-25)
+
+**Fixed: the integrity check was skipped when `npm_package_json` was unset.** `install-from-cache` reads the addon's `package.json` from the path in that environment variable. Legacy package managers, such as npm 6, pnpm 9, and Yarn 1, leave it unset, so the script never read the `artifactHashes` bag and used the artifact unchecked. The script now falls back to `package.json` in the current directory, which is the addon's directory during an install, and checks the download as usual. That file takes precedence over the `npm_package_*` variables that those managers set. The [supported package managers](install‐from‐cache#supported-package-managers) set `npm_package_json`, so their installs work as before. Thx, [AmirWilayah](https://github.com/AmirWilayah) (ADGepuk Research).
+
+**Fixed: prebuilt artifacts under pnpm 10.0.0.** That version sets neither `npm_package_json` nor the `npm_package_*` variables, so the script built the addon from source. It now downloads the artifact.
+
+**Corrected: the npm 12 instructions.** When an addon is unapproved, npm 12 skips its install script: the install succeeds with a warning, and the binary is missing. The README, `llms.txt`, and `llms-full.txt` now say so and give the commands that install the binary. For more information, see [NPM 12 and install scripts](NPM-12-and-install-scripts).
+
+Internal: updated dev dependencies and removed a duplicate `funding` key from `package.json`.
+
 # 1.8.1 (2026-09-08)
 
 **Fixed: `install-from-cache` under Corepack.** The addon's `verify-build`, `test`, and `rebuild` scripts were run as `npm run …`. In a project whose `package.json` declares another manager in `packageManager`, Corepack's `npm` shim refuses that with `This project is configured to use pnpm`, so a valid artifact was discarded and the install fell back to a source build. The scripts now run with the package manager that runs the install itself, read from `npm_execpath` (npm, pnpm, Yarn, and Bun all set it); `npm` is used only when the variable is unset, which keeps plain npm installs byte-for-byte as before. The `test` fallback is addressed as `run test`, since `bun test` is Bun's own test runner. See [install-from-cache](install‐from‐cache) &sect; Package managers. Thx, [rainecheck](https://github.com/rainecheck).

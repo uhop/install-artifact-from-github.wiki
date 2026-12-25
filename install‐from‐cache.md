@@ -60,7 +60,7 @@ The scripts are run with the package manager that runs the install itself. See [
 - _(Since 1.6.0)_ `DOWNLOAD_NAPI` &mdash; if set to an integer N-API level, the URL slot that normally encodes the Node ABI is replaced with `napi-v${level}`. Equivalent to `--napi`; the variable name can be overridden with `--napi-var`. See [Using N-API](./Using-N-API).
 - _(Since 1.7.0)_ `DOWNLOAD_FORCE_BUILD` &mdash; if set to a non-empty value, the download is skipped entirely and the project is built from sources. A clearly-named alias for `DEVELOPMENT_SKIP_GETTING_ASSET`; equivalent to `--force-build`, and the variable name can be overridden with `--force-build-var`.
 
-This script is meant to be run by a package manager as the addon's `install` script. It reads the addon's `package.json` file from the path in the `npm_package_json` environment variable, or from the current directory when the variable is unset.
+This script is meant to be run by a package manager as the addon's `install` script. It reads the addon's `package.json` file from the path in the `npm_package_json` environment variable, or, _since 1.8.2_, from the current directory when the variable is unset.
 
 # Command-line parameters
 
