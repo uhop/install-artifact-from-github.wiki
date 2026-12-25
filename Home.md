@@ -20,7 +20,7 @@ The motivation for this project: [Why???](Why%3F%3F%3F)
 
 # NPM 12 and install scripts
 
-Starting with npm 12 (July 2026), npm does not run dependency lifecycle scripts by default &mdash; and this helper runs as the consuming addon's `install` script. End users have to approve the addon once (`npm approve-scripts <addon>`); otherwise neither the prebuilt download nor the `node-gyp` fallback runs. See [NPM 12 and install scripts](NPM-12-and-install-scripts) for the full story.
+Starting with npm 12 (July 2026), npm does not run dependency lifecycle scripts by default &mdash; and this helper runs as the consuming addon's `install` script. End users have to allow the addon. Otherwise `npm install` succeeds with a warning, but neither the prebuilt download nor the `node-gyp` fallback runs, and the addon has no binary. See [NPM 12 and install scripts](NPM-12-and-install-scripts) for the commands.
 
 # Search
 
@@ -32,7 +32,7 @@ New to the project? Read in this order, then dip into the reference pages below:
 
 1. [save-to-github-cache](save‐to‐github‐cache) &mdash; set up CI to build and publish artifacts on every release tag.
 2. [install-from-cache](install‐from‐cache) &mdash; what happens on the user's machine, and every knob the installer takes.
-3. [NPM 12 and install scripts](NPM-12-and-install-scripts) &mdash; the approval step your users will need from July 2026.
+3. [NPM 12 and install scripts](NPM-12-and-install-scripts) &mdash; the approval step your users need since npm 12.
 
 # Documentation
 
